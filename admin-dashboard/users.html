@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Red Brush — Admin Dashboard — Users</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="users.css">
+</head>
+<body>
+<script src="sidebar.js"></script>
+
+<header class="sticky-header">
+</header>
+
+<main class="users-main">
+
+  <div class="users-topbar">
+    <div>
+      <h1>Users</h1>
+      <p class="users-sub">Every account carries one role: <strong>admin</strong> (this dashboard) or <strong>painter</strong> (the painter portal at redbrushleads.com, linked to one painter record).</p>
+    </div>
+    <button class="us-btn primary" id="btn-add">+ Add user</button>
+  </div>
+
+  <!-- ADD USER PANEL (toggles open) -->
+  <section id="add-panel" class="add-panel" hidden>
+    <h2>Add a new user</h2>
+    <p class="add-note">The account is created already-verified, so the person can sign in immediately — no verification email needed.</p>
+    <div class="add-grid">
+      <label class="fld">
+        <span class="fld-lbl">Email</span>
+        <input type="email" id="a-email" placeholder="name@example.com" autocomplete="off">
+      </label>
+      <label class="fld">
+        <span class="fld-lbl">Name <span class="fld-hint">optional</span></span>
+        <input type="text" id="a-name" placeholder="Full name" autocomplete="off">
+      </label>
+      <label class="fld">
+        <span class="fld-lbl">Temporary password <span class="fld-hint">leave blank to auto-generate</span></span>
+        <input type="text" id="a-pass" placeholder="Auto-generated if blank" autocomplete="off">
+      </label>
+      <label class="fld fld-check">
+        <input type="checkbox" id="a-admin" checked>
+        <span>Grant admin access immediately</span>
+      </label>
+    </div>
+    <div class="add-actions">
+      <button class="us-btn" id="a-cancel">Cancel</button>
+      <button class="us-btn primary" id="a-create">Create user</button>
+    </div>
+    <div id="add-result" class="add-result" hidden></div>
+    <div id="add-err" class="us-err" hidden></div>
+  </section>
+
+  <!-- USERS TABLE -->
+  <div class="users-table-wrap">
+    <div id="users-loading" class="us-loading">Loading users…</div>
+    <table class="users-table" id="users-table" hidden>
+      <thead>
+        <tr>
+          <th>User</th>
+          <th class="hide-sm">Sign-in</th>
+          <th>Verified</th>
+          <th>Role</th>
+          <th class="hide-sm">Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="users-rows"></tbody>
+    </table>
+    <div id="users-empty" class="us-empty" hidden></div>
+  </div>
+
+  <p class="allow-note" id="allow-note" hidden></p>
+
+</main>
+
+<!-- Reset-link / info modal -->
+<div id="us-modal" class="us-modal" hidden>
+  <div class="us-modal-card">
+    <h3 id="us-modal-title">Title</h3>
+    <div id="us-modal-body"></div>
+    <div class="us-modal-actions">
+      <button class="us-btn primary" id="us-modal-close">Close</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="users.js"></script>
+
+</body>
+</html>

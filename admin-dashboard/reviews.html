@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Red Brush — Admin Dashboard — Reviews</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="seo.css">
+</head>
+<body>
+<script src="sidebar.js"></script>
+
+<header class="sticky-header">
+</header>
+
+<main class="sx-main">
+  <div class="sx-topbar">
+    <div>
+      <h1>Reviews</h1>
+      <p class="sx-sub">Every review is tied to a completed job (verified-only, per FTC rules). Moderate for profanity/PII, but never edit substance — redaction stores both the raw and displayed text.</p>
+    </div>
+  </div>
+
+  <div class="sx-tabs">
+    <button class="sx-tab active" id="tab-pending">Pending</button>
+    <button class="sx-tab" id="tab-published">Published</button>
+    <button class="sx-tab" id="tab-all">All</button>
+  </div>
+
+  <div class="sx-card">
+    <table class="sx-table">
+      <thead><tr><th>Painter</th><th>Rating</th><th>Review</th><th class="hide-sm">Job</th><th>Status</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="empty" class="sx-empty" hidden></div>
+    <div id="loading" class="sx-loading">Loading reviews…</div>
+  </div>
+</main>
+
+<div id="sx-modal" class="sx-modal" hidden>
+  <div class="sx-modal-card">
+    <h3 id="sx-modal-title">Review</h3>
+    <div id="sx-modal-body"></div>
+    <div id="sx-modal-err" class="sx-err" hidden></div>
+    <div class="sx-actions">
+      <button class="sx-btn" id="sx-modal-cancel">Close</button>
+      <button class="sx-btn primary" id="sx-modal-save" hidden>Save redaction</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="reviews.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red Brush — Admin Dashboard — Proposals</title>
+<link rel="stylesheet" href="style.css">
+        <script type="module" src="auth-gate.js"></script>
+</head>
+<body>
+<script src="sidebar.js"></script>
+
+<header class="sticky-header">
+
+  <nav class="sub-nav">
+    <a href="proposals.html" class="active">Proposals</a>
+    <a href="selections.html">Selections</a>
+  </nav>
+
+  <div class="budget-bar">
+    <div class="metric">
+      <div class="label">Photos selected</div>
+      <div class="value" id="budget-count">0 of 0</div>
+    </div>
+    <div class="metric">
+      <div class="label">Paid photos selected</div>
+      <div class="value" id="budget-paid-count">0</div>
+    </div>
+    <div class="metric total">
+      <div class="label">Estimated budget</div>
+      <div class="value" id="budget-total">$0.00</div>
+    </div>
+    <div class="metric subscriptions">
+      <div class="label">Subscriptions needed</div>
+      <div class="sub-list" id="subscriptions-list"></div>
+    </div>
+    <div class="category-nav" id="category-nav">
+      <button type="button" class="cat-nav-toggle" id="cat-nav-toggle" aria-haspopup="true">
+        Categories <span class="caret"></span>
+      </button>
+      <div class="cat-nav-menu" id="cat-nav-menu"></div>
+    </div>
+  </div>
+
+  <div class="preview-box" id="preview-box" data-state="hidden">
+    <button type="button" class="preview-toggle" id="preview-toggle" aria-label="Collapse or expand preview">
+      <span class="chevron"></span>
+    </button>
+    <div class="preview-thumb" id="preview-thumb"></div>
+    <div class="preview-info" id="preview-info"></div>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script type="module" src="store.js"></script>
+<script>renderProposals();</script>
+
+</body>
+</html>

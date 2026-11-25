@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Red Brush — Admin Dashboard — Terminal</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="seo.css">
+<style>
+  .tx-wrap { max-width: 860px; }
+  .tx-log { display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; }
+  .tx-msg { display: flex; }
+  .tx-msg.user { justify-content: flex-end; }
+  .tx-bubble { max-width: 80%; padding: 12px 15px; border-radius: 12px; font-size: .92rem; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
+  .tx-msg.user .tx-bubble { background: var(--rb-red, #b3261e); color: #fff; border-bottom-right-radius: 4px; }
+  .tx-msg.bot .tx-bubble { background: #fff; border: 1px solid var(--line, #e8e0d6); color: var(--ink, #262220); border-bottom-left-radius: 4px; }
+  .tx-msg.bot.thinking .tx-bubble { color: var(--ink-muted, #8a8078); font-style: italic; }
+  .tx-inrow { display: flex; gap: 10px; align-items: flex-end; position: sticky; bottom: 0; background: var(--cream, #faf6f0); padding-top: 8px; }
+  .tx-inrow textarea { flex: 1; font: inherit; font-size: .92rem; padding: 11px 13px; border: 1px solid var(--line, #e8e0d6); border-radius: 10px; background: #fff; color: var(--ink, #262220); resize: none; min-height: 46px; max-height: 180px; box-sizing: border-box; }
+  .tx-inrow textarea:focus { outline: none; border-color: var(--rb-red, #b3261e); }
+  .tx-starters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tx-starter { font: inherit; font-size: .82rem; padding: 7px 12px; border-radius: 100px; border: 1px solid var(--line, #e8e0d6); background: #fff; color: var(--ink-muted, #8a8078); cursor: pointer; }
+  .tx-starter:hover { border-color: var(--rb-red, #b3261e); color: var(--rb-red, #b3261e); }
+</style>
+</head>
+<body>
+<script src="sidebar.js"></script>
+
+<main class="sx-main tx-wrap">
+  <div class="sx-topbar">
+    <div>
+      <h1>Terminal</h1>
+      <p class="sx-sub">Ask about your marketing data. Terminal has read-only access to SEO, Google Ads, leads, visitor sessions, reviews, articles, and your city pages — and reasons across them. It can recommend, but changes are made by a person.</p>
+    </div>
+  </div>
+
+  <div id="tx-error" class="sx-err" hidden></div>
+
+  <div class="tx-starters" id="tx-starters">
+    <button class="tx-starter">Which of my pages are indexed, and which aren't?</button>
+    <button class="tx-starter">Any search terms converting in Ads with no matching page?</button>
+    <button class="tx-starter">Where are my leads coming from this month?</button>
+    <button class="tx-starter">What should I prioritize this week?</button>
+  </div>
+
+  <div class="tx-log" id="tx-log"></div>
+
+  <div class="tx-inrow">
+    <textarea id="tx-input" placeholder="Ask Terminal…" rows="1"></textarea>
+    <button type="button" class="sx-btn primary" id="tx-send">Send</button>
+  </div>
+</main>
+
+<script type="module" src="terminal.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+/**
+ * Phase 3 — per-version CSS overrides.
+ *
+ * The bulk of each style version is driven by the JS palette (src/theme/theme.tsx),
+ * which the shared components read via useTheme(). This file covers the parts that
+ * live in CSS: the brand/accent/tint variables (so the ~60 button/link/accent uses
+ * retheme without JS) and a few elements whose colors are baked into <style> blocks
+ * (the contact-page hero). Version 1 needs no overrides — it is the default.
+ */
+
+/* ===================== Version 2 — Modern Light ===================== */
+[data-theme='v2'] {
+  --rb-brand: #d0453a;
+  --rb-accent: #e0655a;
+  --rb-tint: #f4f6fa;
+  --primary: 4 62% 52%;
+  --secondary: 220 20% 97%;
+  --muted: 220 16% 95%;
+  --muted-foreground: 230 8% 40%;
+  --border: 222 16% 90%;
+  --input: 222 16% 88%;
+  --ring: 4 62% 52%;
+  --radius: 0.9rem;
+  --shadow-sm: 0 2px 10px -4px rgba(30,30,60,0.12);
+  --shadow-md: 0 8px 24px -12px rgba(30,30,60,0.14);
+  --shadow-lg: 0 14px 44px -16px rgba(30,30,60,0.16);
+  --shadow-xl: 0 22px 60px -20px rgba(30,30,60,0.18);
+}
+/* Contact-page hero (colors baked into a <style> block) → light */
+[data-theme='v2'] .rb-contact-hero {
+  background: linear-gradient(180deg, #fdfdff 0%, #eef1f7 100%) !important;
+}
+[data-theme='v2'] .rb-contact-hero__title { color: #1b1a24 !important; }
+[data-theme='v2'] .rb-contact-hero__sub { color: #5b5b6a !important; }
+[data-theme='v2'] .rb-contact-hero__badge {
+  background: #ffffff !important; border-color: #e3e7ee !important; color: #d0453a !important;
+}
+
+/* ===================== Version 3 — Bold Red ===================== */
+[data-theme='v3'] {
+  --rb-brand: #e2111a;
+  --rb-accent: #ff4d4d;
+  --rb-tint: #ffffff;
+  --primary: 357 84% 48%;
+  --ring: 357 84% 48%;
+  --radius: 0.4rem;
+}
+/* Contact-page hero → full-bleed photo under a red wash */
+[data-theme='v3'] .rb-contact-hero {
+  background:
+    linear-gradient(180deg, rgba(226,17,26,0.76) 0%, rgba(120,6,10,0.86) 100%),
+    url('/stock/stock_2.png') center / cover no-repeat !important;
+}
+
+/* Footer: dark by default (V1/V3); Version 2 lightens it */
+[data-theme='v2'] .rb-footer { background: #eef1f7 !important; border-top: 1px solid #e0e4ec; }
+[data-theme='v2'] .rb-footer,
+[data-theme='v2'] .rb-footer a,
+[data-theme='v2'] .rb-footer p,
+[data-theme='v2'] .rb-footer span,
+[data-theme='v2'] .rb-footer li,
+[data-theme='v2'] .rb-footer h4 { color: #3f3f4c !important; }
+[data-theme='v2'] .rb-footer h4 { color: #1b1a24 !important; }
+[data-theme='v2'] .rb-footer-logo { color: #fff !important; }
+
+/* V2 — value/trust bar uses a neutral grey */
+[data-theme='v2'] .rb-trustbar {
+  background: #ffffff !important;
+  border-top-color: #ececf1 !important;
+  border-bottom-color: #ececf1 !important;
+}
+
+/* V3 — dark background elements become solid red (#ff0000) */
+[data-theme='v3'] .rb-footer { background: #ae2828 !important; }
+
+/* V2 — footer company title recolored from white to red */
+[data-theme='v2'] .rb-footer-brand { color: #d0453a !important; }
+[data-theme='v2'] .rb-footer-brand-sub { color: #d0453a !important; opacity: 0.8; }

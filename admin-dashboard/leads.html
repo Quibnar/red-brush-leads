@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Red Brush — Admin Dashboard — Leads</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="leads.css">
+</head>
+<body>
+<script src="sidebar.js"></script>
+
+<header class="sticky-header">
+  <nav class="sub-nav">
+    <a href="#" id="tab-leads" class="active">Leads</a>
+    <a href="#" id="tab-settings">Notification Settings</a>
+  </nav>
+</header>
+
+<main class="leads-main">
+  <!-- Leads view -->
+  <section id="view-leads">
+    <div class="lead-metrics" id="lead-metrics"></div>
+
+    <div class="lead-filters">
+      <div class="search">
+        <input type="text" id="lead-search" placeholder="Search name, email, phone, ZIP…">
+      </div>
+      <select id="filter-status"></select>
+      <select id="filter-type"></select>
+      <button class="lead-btn" id="btn-export">Export CSV</button>
+    </div>
+
+    <div class="lead-table-wrap">
+      <table class="lead-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th class="hide-sm">Project</th>
+            <th class="hide-sm">Contact</th>
+            <th class="hide-sm">Created</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="lead-rows"></tbody>
+      </table>
+      <div id="lead-empty" class="lead-empty" hidden></div>
+    </div>
+    <div class="lead-count" id="lead-count"></div>
+  </section>
+
+  <!-- Settings view -->
+  <section id="view-settings" hidden>
+    <div class="settings-card" id="settings-card">
+      <div class="lead-empty">Loading settings…</div>
+    </div>
+  </section>
+</main>
+
+<!-- Lead detail modal -->
+<div class="modal-backdrop" id="lead-modal" hidden>
+  <div class="modal" id="lead-modal-inner"></div>
+</div>
+
+<script type="module" src="leads.js"></script>
+
+</body>
+</html>

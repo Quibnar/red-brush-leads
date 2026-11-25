@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Red Brush — Admin Dashboard — Post Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Pin typography (drawn onto the canvas, so it must be loaded here). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="seo.css">
+<link rel="stylesheet" href="post-generator.css">
+</head>
+<body>
+<script src="sidebar.js"></script>
+
+<header class="sticky-header"></header>
+
+<main class="sx-main pg-main">
+  <div class="sx-topbar">
+    <div>
+      <h1>Post Generator</h1>
+      <p class="sx-sub">Claude studies your leads, site traffic and current trends, pitches Pinterest posts, and Nano Banana renders them. Nothing is posted until you approve the pitch, approve the final design, and choose where and when it goes out.</p>
+    </div>
+    <div class="pg-topactions">
+      <label class="pg-inline">Pitches <select id="pg-scout-count"><option>2</option><option>3</option><option selected>4</option><option>6</option></select></label>
+      <button class="sx-btn primary" id="pg-scout">Scout now</button>
+    </div>
+  </div>
+
+  <div id="pg-banner" class="pg-banner" hidden></div>
+
+  <nav class="sx-tabs pg-tabs" id="pg-tabs" role="tablist">
+    <button class="sx-tab active" data-tab="pitches" role="tab">Pitches <span class="pg-count" data-count="pitches"></span></button>
+    <button class="sx-tab" data-tab="production" role="tab">In production <span class="pg-count" data-count="production"></span></button>
+    <button class="sx-tab" data-tab="schedule" role="tab">Schedule <span class="pg-count" data-count="schedule"></span></button>
+    <button class="sx-tab" data-tab="posted" role="tab">Posted <span class="pg-count" data-count="posted"></span></button>
+    <button class="sx-tab" data-tab="archive" role="tab">Rejected &amp; archived</button>
+    <button class="sx-tab" data-tab="settings" role="tab">Settings</button>
+  </nav>
+
+  <section id="pg-view" aria-live="polite">
+    <div class="sx-loading">Loading…</div>
+  </section>
+
+  <!-- Post workspace (opens over the list) -->
+  <section id="pg-work" class="pg-work" hidden></section>
+</main>
+
+<!-- Small prompt modal (reject reason, mark posted, etc.) -->
+<div class="sx-modal" id="pg-modal" hidden>
+  <div class="sx-modal-card">
+    <h3 id="pg-modal-title"></h3>
+    <p class="sx-muted" id="pg-modal-help"></p>
+    <div class="fld"><textarea id="pg-modal-input" rows="3"></textarea></div>
+    <div class="sx-actions">
+      <button class="sx-btn" id="pg-modal-cancel">Cancel</button>
+      <button class="sx-btn primary" id="pg-modal-ok">OK</button>
+    </div>
+  </div>
+</div>
+
+<div class="pg-toast" id="pg-toast" role="status" hidden></div>
+
+<script type="module" src="post-generator.js"></script>
+</body>
+</html>

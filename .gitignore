@@ -1,0 +1,46 @@
+# Red Brush Leads monorepo
+# Code: redbrush-app/redbrush-app (site + functions), admin-dashboard, painter-portal
+
+# ── Dependencies and build output ──
+node_modules/
+dist/
+**/functions/lib/
+.firebase/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Secrets and local config (never commit) ──
+.env
+.env.*
+!.env.example
+*.local
+service-account*.json
+*-credentials.json
+
+# ── Customer data and sensitive working files ──
+/Meta leads/
+sessions-snapshot-*.json
+twilio-numbers.json
+/Claude outputs/
+
+# ── Delivery bundles and design sources ──
+*.zip
+*.psd
+*.ai
+
+# ── Not part of this codebase ──
+/epc-painting-site/
+/Meta ad creative/
+
+# ── Legacy / scratch (see the Nov 2026 technical review) ──
+/site-original/
+/site-clone/
+/_rbtmp2/
+/_to_delete/
+**/_to_delete/
+/mirror-redbrush.ps1
+# Outer copy of the app: only the inner real app is tracked
+/redbrush-app/*
+!/redbrush-app/redbrush-app/

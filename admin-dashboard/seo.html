@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Red Brush — Admin Dashboard — SEO</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="seo.css">
+</head>
+<body>
+<script src="sidebar.js"></script>
+
+<main class="sx-main">
+  <div class="sx-topbar">
+    <div>
+      <h1>SEO Monitor</h1>
+      <p class="sx-sub">Search Console performance and index status. Updated each morning at 7:00 PT — <span id="sx-updated" class="sx-muted">loading…</span>. Ask <a class="sx-link" href="terminal.html" style="padding:0">Terminal</a> to interpret it.</p>
+    </div>
+    <button type="button" class="sx-btn small" id="sx-reload">Reload</button>
+  </div>
+
+  <div id="sx-error" class="sx-err" hidden></div>
+
+  <section class="sx-panel">
+    <h2>Content opportunities <span class="sx-muted">· searched but not clicked</span></h2>
+    <p class="sx-sub">Queries you already appear for but earn almost no clicks, ranked by demand × how close you are to page one. The nightly scout turns the top <strong>guide</strong> targets into article drafts automatically.</p>
+    <div id="sx-opps"><div class="sx-loading">Loading…</div></div>
+  </section>
+
+  <section class="sx-panel">
+    <h2>Index status — priority pages</h2>
+    <div id="sx-index"><div class="sx-loading">Loading…</div></div>
+  </section>
+
+  <section class="sx-panel">
+    <h2>Top pages <span class="sx-muted">· last 30 days</span></h2>
+    <div id="sx-pages"><div class="sx-loading">Loading…</div></div>
+  </section>
+
+  <section class="sx-panel">
+    <h2>Top queries <span class="sx-muted">· last 30 days</span></h2>
+    <div id="sx-queries"><div class="sx-loading">Loading…</div></div>
+  </section>
+</main>
+
+<script type="module" src="seo.js"></script>
+</body>
+</html>

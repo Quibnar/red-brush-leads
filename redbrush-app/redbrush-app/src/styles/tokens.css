@@ -1,0 +1,78 @@
+/**
+ * DESIGN TOKENS — the theme file (requirement A-FND-02 / A-FND-03).
+ *
+ * A style version ("theme pack") is exactly:
+ *   1. this file's values,
+ *   2. the image set referenced by the imagery manifest variables below,
+ *   3. optional layout variant flags (data-layout attributes).
+ *
+ * Component code must never hard-code a color, font, radius, shadow, or
+ * motion value — everything routes through these custom properties (mapped
+ * into Tailwind by tailwind.config.js). Phase 3 theme packs are siblings of
+ * this file (tokens.style-a.css, …) swapped at build time via THEME env.
+ *
+ * Current values = the original Red Brush identity (parity baseline).
+ */
+
+:root {
+  /* ── Palette (HSL triplets, consumed as hsl(var(--x))) ─────────────── */
+  --background: 0 0% 100%;
+  --foreground: 0 0% 4%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 4%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 4%;
+  --primary: 6 63% 46%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 64% 98%;
+  --secondary-foreground: 0 0% 44%;
+  --muted: 0 35% 94%;
+  --muted-foreground: 0 22% 24%;
+  --accent: 0 44% 7%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 35% 94%;
+  --input: 0 35% 94%;
+  --ring: 6 63% 46%;
+
+  --chart-1: 6 64% 76%;
+  --chart-2: 6 64% 61%;
+  --chart-3: 6 63% 46%;
+  --chart-4: 5 63% 31%;
+  --chart-5: 6 63% 16%;
+
+  /* ── Typography ────────────────────────────────────────────────────── */
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: "DM Serif Display", Georgia, serif;
+  --font-serif: ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Monaco, Consolas, monospace;
+  /* Google Fonts request for the pair above; themes override this too. */
+  --font-import: url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  /* ── Shape & depth ─────────────────────────────────────────────────── */
+  --radius: 0.5rem;
+  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+  --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
+  --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
+  --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
+
+  /* ── Motion ────────────────────────────────────────────────────────── */
+  --motion-fast: 150ms;
+  --motion-base: 250ms;
+  --motion-slow: 450ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ── Imagery manifest (named slots; themes point these at their set) ── */
+  --img-logo: url('/assets/logo.svg');
+  --img-hero-home: none;      /* photographic themes set url(...) here     */
+  --img-hero-quotes: none;
+  --img-section-trust: none;
+}
+
+/* ── Phase 3: style-version brand tokens (defaults = Version 1 / Heritage) ── */
+:root {
+  --rb-brand: #c0392b;
+  --rb-accent: #e74c3c;
+  --rb-tint: #fdf6f6;
+}

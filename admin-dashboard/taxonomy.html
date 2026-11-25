@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Red Brush — Admin Dashboard — Taxonomy</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="seo.css">
+</head>
+<body>
+<script src="sidebar.js"></script>
+
+<header class="sticky-header">
+</header>
+
+<main class="sx-main">
+  <div class="sx-topbar">
+    <div>
+      <h1>Taxonomy</h1>
+      <p class="sx-sub">The controlled city and service vocabularies the SEO page matrix is generated from. Each city × service produces a page — but only publishes once a vetted painter serves it.</p>
+    </div>
+  </div>
+
+  <div class="sx-tabs">
+    <button class="sx-tab active" id="tab-cities">Cities</button>
+    <button class="sx-tab" id="tab-services">Services</button>
+    <button class="sx-btn" id="import-defaults" style="margin-left:auto;">Import default taxonomy</button>
+  </div>
+
+  <!-- CITIES -->
+  <section id="view-cities">
+    <div class="sx-panel" style="display:flex;justify-content:space-between;align-items:center;">
+      <div><strong id="cities-count">0</strong> <span class="sx-muted">cities</span></div>
+      <button class="sx-btn primary" id="add-city">+ Add city</button>
+    </div>
+    <div class="sx-card">
+      <table class="sx-table">
+        <thead><tr><th>City</th><th>Slug</th><th class="hide-sm">County</th><th class="hide-sm">Neighbors</th><th>Active</th><th></th></tr></thead>
+        <tbody id="cities-rows"></tbody>
+      </table>
+      <div id="cities-empty" class="sx-empty" hidden></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="view-services" hidden>
+    <div class="sx-panel" style="display:flex;justify-content:space-between;align-items:center;">
+      <div><strong id="services-count">0</strong> <span class="sx-muted">services</span></div>
+      <button class="sx-btn primary" id="add-service">+ Add service</button>
+    </div>
+    <div class="sx-card">
+      <table class="sx-table">
+        <thead><tr><th>Service</th><th>Slug</th><th class="hide-sm">Lead type</th><th class="hide-sm">FAQs</th><th>Active</th><th></th></tr></thead>
+        <tbody id="services-rows"></tbody>
+      </table>
+      <div id="services-empty" class="sx-empty" hidden></div>
+    </div>
+  </section>
+</main>
+
+<div id="sx-modal" class="sx-modal" hidden>
+  <div class="sx-modal-card">
+    <h3 id="sx-modal-title">Edit</h3>
+    <div id="sx-modal-body"></div>
+    <div id="sx-modal-err" class="sx-err" hidden></div>
+    <div class="sx-actions">
+      <button class="sx-btn" id="sx-modal-cancel">Cancel</button>
+      <button class="sx-btn primary" id="sx-modal-save">Save</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="taxonomy.js"></script>
+</body>
+</html>

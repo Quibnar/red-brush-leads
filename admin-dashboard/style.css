@@ -1,0 +1,483 @@
+:root {
+  --rb-red: #b3261e;
+  --rb-red-dark: #7d1712;
+  /* White theme (Sep 2026). --cream is no longer the page colour — the page is
+     white — but it is still used across the dashboard as a subtle fill (bar
+     tracks, hovers, toggles), so it becomes a light neutral gray. */
+  --cream: #f4f4f5;
+  --ink: #3a3a3a;          /* body text: dark gray, not black */
+  --ink-strong: #1f1f1f;   /* headings / key figures */
+  --ink-muted: #6e6e6e;    /* secondary text — 5.1:1 on white */
+  --line: #e6e6e6;
+  --card: #ffffff;
+  --green: #2f7a3d;
+  --side-w: 240px;
+  /* Page side padding. Was var(--page-pad) of the full window; with a sidebar taking a
+     fixed 240px that left the content cramped on laptops. */
+  --page-pad: clamp(20px, 3vw, 44px);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+/* ---------- Sticky header (nav + budget bar) ---------- */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  display: block;
+}
+
+/* Headings a step darker than body text so they still lead on a white page. */
+h1, h2, h3 { color: var(--ink-strong); }
+
+/* ---------- Sidebar navigation (sidebar.js) ---------- */
+body.has-rb-side { padding-left: var(--side-w); }
+
+.rb-side {
+  position: fixed; top: 0; left: 0; bottom: 0; width: var(--side-w);
+  z-index: 600;
+  display: flex; flex-direction: column;
+  background: #fff;
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+}
+.rb-side__brand {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 26px 22px 20px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+.rb-side__logo { height: 44px; width: auto; display: block; margin-bottom: 12px; }
+.rb-side__name { font-size: 1.08rem; font-weight: 700; color: var(--ink-strong); letter-spacing: 0.01em; line-height: 1.2; }
+.rb-side__sub { font-size: 0.72rem; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+.rb-side__nav { flex: 1 0 auto; padding: 10px 12px 16px; }
+.rb-side__group { margin-top: 14px; }
+.rb-side__group-title {
+  font-size: 0.66rem; font-weight: 700; color: var(--ink-muted);
+  text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 0 10px 6px;
+}
+.rb-side__link {
+  position: relative; display: block;
+  padding: 8px 10px 8px 12px; margin: 1px 0;
+  border-radius: 8px;
+  font-size: 0.9rem; font-weight: 500; color: var(--ink);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.rb-side__link:hover { background: var(--cream); color: var(--ink-strong); }
+.rb-side__link.is-active { background: rgba(179, 38, 30, 0.08); color: var(--rb-red-dark); font-weight: 600; }
+.rb-side__link.is-active::before {
+  content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px;
+  border-radius: 2px; background: var(--rb-red);
+}
+.rb-side__link:focus-visible { outline: 2px solid var(--rb-red); outline-offset: -2px; }
+
+.rb-side__account { padding: 14px 22px 20px; border-top: 1px solid var(--line); }
+.rb-side__account:empty { display: none; }
+.rb-side__email {
+  display: block; font-size: 0.74rem; color: var(--ink-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 8px;
+}
+
+/* Phone: the sidebar becomes a drawer behind a slim top bar. */
+.rb-topbar { display: none; }
+.rb-scrim[hidden] { display: none; }
+@media (max-width: 900px) {
+  body.has-rb-side { padding-left: 0; padding-top: 56px; }
+  .rb-topbar {
+    display: flex; align-items: center; gap: 10px;
+    position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 590;
+    padding: 0 14px; background: #fff; border-bottom: 1px solid var(--line);
+  }
+  .rb-topbar__btn { font: inherit; font-size: 22px; line-height: 1; background: none; border: none; color: var(--ink-strong); padding: 6px 8px; cursor: pointer; }
+  .rb-topbar__logo { height: 28px; width: auto; }
+  .rb-topbar__title { font-weight: 700; color: var(--ink-strong); font-size: 0.95rem; }
+  .rb-side { transform: translateX(-100%); transition: transform 0.2s ease; box-shadow: none; }
+  body.rb-side-open .rb-side { transform: none; box-shadow: 0 0 40px rgba(0,0,0,0.18); }
+  .rb-scrim { position: fixed; inset: 0; z-index: 595; background: rgba(0,0,0,0.3); }
+  .sticky-header { top: 56px; }
+}
+
+/* ---------- Sub-nav (section-level tabs, e.g. Proposals / Selections under Photos) ---------- */
+.sub-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 var(--page-pad);
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.sub-nav a {
+  padding: 12px 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.sub-nav a:hover { color: var(--ink); }
+.sub-nav a.active { color: var(--rb-red-dark); border-color: var(--rb-red); }
+
+/* ---------- Placeholder pages (Leads / Ads / Budget / Analytics) ---------- */
+.placeholder-main {
+  padding: 90px var(--page-pad);
+  text-align: center;
+}
+.placeholder-main h1 { font-size: 1.4rem; margin: 0 0 10px; }
+.placeholder-main p { color: var(--ink-muted); font-size: 0.95rem; margin: 0; }
+
+/* ---------- Budget bar ---------- */
+.budget-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+  padding: 14px var(--page-pad);
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.budget-bar .metric { text-align: left; }
+.budget-bar .metric .label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+.budget-bar .metric .value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.budget-bar .metric.total .value { color: var(--rb-red-dark); font-size: 1.3rem; }
+.budget-bar .metric .value small { font-size: 0.7rem; font-weight: 500; color: var(--ink-muted); }
+
+.budget-bar .metric.subscriptions {
+  flex: 1 1 220px;
+  min-width: 220px;
+}
+
+/* ---------- Category "scroll to" dropdown, far right of the budget strip ---------- */
+.category-nav {
+  position: relative;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+.cat-nav-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+.cat-nav-toggle:hover { border-color: var(--rb-red); }
+.cat-nav-toggle .caret {
+  width: 0; height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--ink-muted);
+  transition: transform 0.15s;
+}
+.category-nav.open .cat-nav-toggle .caret { transform: rotate(180deg); }
+
+.cat-nav-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 260px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.14);
+  padding: 6px;
+  z-index: 50;
+}
+.category-nav.open .cat-nav-menu { display: block; }
+.cat-nav-menu a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.cat-nav-menu a:hover { background: var(--cream); color: var(--rb-red-dark); }
+.cat-nav-menu a .n { font-weight: 400; font-size: 0.76rem; color: var(--ink-muted); }
+.budget-bar .sub-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.budget-bar .sub-list .sub-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.76rem;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 11px;
+  color: var(--ink);
+}
+.budget-bar .sub-list .sub-pill .sub-name { font-weight: 700; }
+.budget-bar .sub-list .sub-pill .sub-detail { color: var(--ink-muted); }
+.budget-bar .sub-list .sub-empty { font-size: 0.8rem; color: var(--ink-muted); }
+
+/* ---------- Preview box ---------- */
+/* Three states via [data-state]: "hidden" (nothing selected yet — not rendered at all),
+   "expanded" (default once a photo is clicked — large preview + collapse button), and
+   "collapsed" (user shrank it — thin strip + expand button). It lives inside
+   .sticky-header so it always sits pinned directly beneath the nav/sub-nav/budget bar. */
+.preview-box {
+  display: flex;
+  gap: 24px;
+  padding: 20px var(--page-pad);
+  background: #f2ede5;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+  position: relative;
+}
+.preview-box[data-state="hidden"] { display: none; }
+
+.preview-box .preview-thumb {
+  /* Expanded size: twice the previous 260x195 preview. */
+  width: 520px;
+  height: 390px;
+  flex: 0 0 auto;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ded4c4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.15s, height 0.15s;
+}
+.preview-box .preview-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.preview-box .preview-thumb .empty-hint {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  text-align: center;
+  padding: 10px;
+}
+.preview-box .preview-info { min-width: 0; padding-right: 48px; }
+.preview-box .preview-info h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.preview-box .preview-info .meta-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.preview-box .preview-info .badge {
+  font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  padding: 3px 9px; border-radius: 999px; color: #fff;
+}
+.preview-box .preview-info .badge.free { background: var(--green); }
+.preview-box .preview-info .badge.paid { background: var(--rb-red-dark); }
+.preview-box .preview-info a.view-link {
+  font-size: 0.84rem;
+  color: var(--rb-red-dark);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rb-red-dark);
+}
+.preview-box .preview-info a.view-link:hover { color: var(--rb-red); border-color: var(--rb-red); }
+
+/* Collapsed: thin strip. Image shrinks to half the Proposal-card thumbnail size
+   (Proposal cards are based on a 240px grid column, so 120px wide here, at the
+   same 5:4 aspect ratio the cards use). Info block hides entirely. */
+.preview-box[data-state="collapsed"] {
+  padding: 10px var(--page-pad);
+  gap: 14px;
+}
+.preview-box[data-state="collapsed"] .preview-thumb {
+  width: 120px;
+  height: 96px;
+}
+.preview-box[data-state="collapsed"] .preview-info { display: none; }
+
+.preview-toggle {
+  position: absolute;
+  top: 14px;
+  right: var(--page-pad);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.preview-toggle:hover { border-color: var(--rb-red); }
+.preview-toggle .chevron {
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--ink);
+  transition: transform 0.2s;
+}
+/* Expanded: chevron points down ("collapse this panel"). */
+.preview-box[data-state="expanded"] .preview-toggle .chevron { transform: rotate(0deg); }
+/* Collapsed: chevron points up ("expand this panel"). */
+.preview-box[data-state="collapsed"] .preview-toggle .chevron { transform: rotate(180deg); }
+.preview-box[data-state="collapsed"] .preview-toggle { top: 50%; transform: translateY(-50%); }
+
+/* ---------- Main content ---------- */
+main { padding: 28px var(--page-pad) 70px; }
+
+/* Proposals: category sections, styled cards w/ checkbox */
+section.category {
+  margin-bottom: 42px;
+  /* offsets the anchor scroll position beneath the sticky header (sub-nav + budget bar, plus
+     breathing room for the expanded preview box). Was 190px when the ~62px top nav bar was
+     also part of the sticky header; the nav is now the sidebar. */
+  scroll-margin-top: 130px;
+}
+section.category h2 {
+  font-size: 1.1rem; font-weight: 700; margin: 0 0 4px;
+  display: flex; align-items: baseline; gap: 8px;
+}
+section.category h2 .n { font-weight: 400; font-size: 0.8rem; color: var(--ink-muted); }
+section.category .rule { height: 2px; width: 52px; background: var(--rb-red); margin: 10px 0 22px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+figure.card {
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.thumb-wrap {
+  aspect-ratio: 5 / 4;
+  background: #efe8dd;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.badge-corner {
+  position: absolute; top: 10px; left: 10px;
+  font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  padding: 3px 9px; border-radius: 999px; color: #fff;
+}
+.badge-corner.free { background: var(--green); }
+.badge-corner.paid { background: var(--rb-red-dark); }
+
+.select-toggle {
+  position: absolute; top: 8px; right: 8px;
+  width: 30px; height: 30px;
+  border-radius: 7px;
+  background: rgba(255,255,255,0.92);
+  border: 2px solid var(--ink-muted);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.select-toggle input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.select-toggle .mark {
+  width: 16px; height: 16px;
+  border-radius: 3px;
+  border: 2px solid var(--ink-muted);
+  background: #fff;
+  position: relative;
+}
+.select-toggle input:checked ~ .mark {
+  background: var(--rb-red);
+  border-color: var(--rb-red);
+}
+.select-toggle input:checked ~ .mark::after {
+  content: "";
+  position: absolute;
+  left: 3px; top: -1px;
+  width: 5px; height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+figcaption { padding: 12px 14px 14px; }
+figcaption .title {
+  font-size: 0.85rem; font-weight: 600; line-height: 1.3; margin: 0 0 6px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+figcaption .meta { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--ink-muted); margin-bottom: 8px; }
+figcaption .meta .src { font-weight: 700; }
+figcaption .price-tag {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--rb-red-dark);
+  margin-bottom: 8px;
+}
+figcaption .price-tag small {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+figcaption a.view {
+  font-size: 0.76rem; color: var(--rb-red-dark); text-decoration: none; border-bottom: 1px solid var(--rb-red-dark);
+}
+figcaption a.view:hover { color: var(--rb-red); border-color: var(--rb-red); }
+
+/* Selections: stark grid, images only */
+.stark-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 32px;
+}
+.stark-grid .stark-tile {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  cursor: pointer;
+  background: #efe8dd;
+}
+.stark-grid .stark-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.2s; }
+.stark-grid .stark-tile:hover img { transform: scale(1.04); }
+
+.empty-state {
+  text-align: center;
+  padding: 70px 20px;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 720px) {
+  .preview-box[data-state="expanded"] { flex-direction: column; align-items: flex-start; }
+  .preview-box[data-state="expanded"] .preview-thumb { width: 100%; height: 220px; }
+  .preview-box[data-state="collapsed"] .preview-info { display: none; }
+  .sub-nav { padding: 0 4vw; }
+}

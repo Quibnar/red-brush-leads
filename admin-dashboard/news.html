@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Red Brush — Admin Dashboard — News</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="news.css">
+</head>
+<body>
+<script src="sidebar.js"></script>
+
+<header class="sticky-header">
+</header>
+
+<main class="news-main">
+
+  <!-- LIST VIEW -->
+  <section id="view-list">
+    <div class="news-topbar">
+      <div>
+        <h1>News</h1>
+        <p class="news-sub">Write articles that earn backlinks, link to your service &amp; city pages, and pull organic traffic.</p>
+      </div>
+      <div class="news-topbar-actions">
+        <button class="nw-btn" id="btn-deleted">Recently deleted</button>
+        <button class="nw-btn asst-toggle" data-open-assistant aria-controls="asst" aria-expanded="false">✦ Assistant</button>
+        <button class="nw-btn primary" id="btn-new">+ New article</button>
+      </div>
+    </div>
+    <div id="deleted-wrap" class="side-card nw-deleted" hidden>
+      <div class="nw-deleted-head">
+        <strong>Recently deleted</strong>
+        <span class="side-note">Deleted articles are kept in version history and can be brought back as drafts.</span>
+      </div>
+      <div id="deleted-list"></div>
+    </div>
+    <div class="news-table-wrap">
+      <table class="news-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th class="hide-sm">Category</th>
+            <th class="hide-sm">Published</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="news-rows"></tbody>
+      </table>
+      <div id="news-empty" class="nw-empty" hidden></div>
+    </div>
+
+    <div class="nw-panels">
+      <!-- Publishing timer (news-publishing.js) -->
+      <section class="side-card nw-panel" id="sched-card" aria-labelledby="sched-h">
+        <div class="nw-panel-head">
+          <h2 id="sched-h">Publishing schedule <span class="nw-chip" id="sched-chip"></span></h2>
+          <button type="button" class="nw-btn small" id="sched-settings-btn">Settings</button>
+        </div>
+        <div class="side-note" id="sched-rhythm">Loading…</div>
+        <form id="sched-form" class="nw-form" hidden>
+          <label class="nw-check"><input type="checkbox" id="sched-enabled"> Timer on — publish approved articles automatically</label>
+          <div class="fld-lbl" style="margin-top:10px">Publishing days</div>
+          <div id="sched-days" class="day-row"></div>
+          <label class="fld" style="margin-top:10px"><span class="fld-lbl">Time (Pacific)</span><input type="time" id="sched-time" step="900"></label>
+          <div class="nw-form-actions"><button type="submit" class="nw-btn small primary">Save settings</button><span class="side-note" id="sched-msg"></span></div>
+        </form>
+        <div id="sched-body"></div>
+      </section>
+
+      <!-- Topic scout (news-ideas.js) -->
+      <section class="side-card nw-panel" id="ideas-card" aria-labelledby="ideas-h">
+        <div class="nw-panel-head">
+          <h2 id="ideas-h">Article ideas <span class="nw-count" id="ideas-count"></span></h2>
+          <div class="nw-panel-actions">
+            <button type="button" class="nw-btn small" id="ideas-settings-btn">Settings</button>
+            <button type="button" class="nw-btn small primary" id="ideas-find">Find ideas now</button>
+          </div>
+        </div>
+        <div class="side-note" id="ideas-status">Loading…</div>
+        <div class="side-note" id="ideas-msg" role="status"></div>
+        <div id="sc-help" class="sc-help" hidden></div>
+        <form id="ideas-form" class="nw-form" hidden>
+          <label class="nw-check"><input type="checkbox" id="ideas-nightly"> Find new ideas every night (4:30 AM Pacific)</label>
+          <div class="nw-form-row">
+            <label class="fld"><span class="fld-lbl">Ideas per night</span><input type="number" id="ideas-per-night" min="1" max="6"></label>
+            <label class="fld"><span class="fld-lbl">Pause when this many are waiting</span><input type="number" id="ideas-max" min="1" max="40"></label>
+          </div>
+          <label class="fld"><span class="fld-lbl">Guidance for the scout <span class="fld-hint">optional — e.g. “More Folsom and Roseville. No color-trend pieces.”</span></span>
+            <textarea id="ideas-guidance" rows="3" maxlength="4000"></textarea></label>
+          <div class="nw-form-actions"><button type="submit" class="nw-btn small primary">Save settings</button><span class="side-note" id="ideas-form-msg"></span></div>
+        </form>
+        <div id="ideas-list" class="ideas-list"></div>
+        <details id="ideas-rejected" class="ideas-rejected" hidden><summary>Recently rejected</summary><div id="ideas-rejected-list"></div></details>
+      </section>
+    </div>
+  </section>
+
+  <!-- EDITOR VIEW -->
+  <section id="view-edit" hidden>
+    <div class="ed-topbar">
+      <button class="nw-link" id="btn-back">← All articles</button>
+      <div class="ed-actions">
+        <a class="nw-link" id="btn-view-live" href="#" target="_blank" rel="noopener" hidden>View live ↗</a>
+        <button class="nw-btn asst-toggle" data-open-assistant aria-controls="asst" aria-expanded="false">✦ Assistant</button>
+        <button class="nw-btn" id="btn-save-draft">Save draft</button>
+        <button class="nw-btn primary" id="btn-publish">Publish</button>
+      </div>
+    </div>
+
+    <div id="restore-banner" class="nw-banner" hidden></div>
+    <div id="assist-banner" class="nw-banner nw-banner-info" hidden>
+      <span>Assistant suggestions are applied in the editor but <strong>not saved yet</strong>. <strong>Save draft</strong> or <strong>Publish</strong> to keep them.</span>
+      <button type="button" class="nw-btn small" id="btn-discard-assist">Discard all unsaved changes</button>
+    </div>
+
+    <div class="editor">
+      <div class="ed-main">
+        <label class="fld">
+          <span class="fld-lbl">Title</span>
+          <input type="text" id="f-title" placeholder="e.g. Best Exterior Paint Colors for Sacramento's Heat">
+        </label>
+
+        <label class="fld">
+          <span class="fld-lbl">URL slug <span class="fld-hint">redbrushpainting.com/news/<span id="slug-preview">…</span></span></span>
+          <input type="text" id="f-slug" placeholder="best-exterior-paint-colors">
+        </label>
+
+        <label class="fld">
+          <span class="fld-lbl">Meta description <span class="fld-hint" id="meta-count">0</span></span>
+          <textarea id="f-meta" rows="2" placeholder="One or two sentences shown in Google results and social cards (aim for ~120–158 characters)."></textarea>
+        </label>
+
+        <div class="fld">
+          <div class="fld-lbl body-lbl">
+            <span>Body <span class="fld-hint">Markdown — headings (##), **bold**, lists, [links](/el-dorado-hills), images</span></span>
+            <div class="seg">
+              <button type="button" class="seg-btn active" id="tab-write">Write</button>
+              <button type="button" class="seg-btn" id="tab-preview">Preview</button>
+            </div>
+          </div>
+          <textarea id="f-body" rows="22" placeholder="## Heading&#10;&#10;Write your article in Markdown…"></textarea>
+          <div id="body-preview" class="body-preview" hidden></div>
+        </div>
+      </div>
+
+      <aside class="ed-side">
+        <div class="side-card">
+          <div class="fld-lbl">Status</div>
+          <div id="status-badge" class="status-pill nw-draft">Draft</div>
+          <div class="side-note" id="status-note">Not published yet.</div>
+        </div>
+
+        <div class="side-card" id="pub-card">
+          <div class="fld-lbl">Publishing timer</div>
+          <div id="pub-body"></div>
+        </div>
+
+        <div class="side-card">
+          <label class="fld">
+            <span class="fld-lbl">Category</span>
+            <input type="text" id="f-category" list="cat-list" placeholder="Guides">
+            <datalist id="cat-list">
+              <option value="Guides"></option>
+              <option value="Color Trends"></option>
+              <option value="Project Stories"></option>
+              <option value="Seasonal"></option>
+              <option value="Neighborhoods"></option>
+            </datalist>
+          </label>
+          <label class="fld">
+            <span class="fld-lbl">Tags <span class="fld-hint">comma-separated</span></span>
+            <input type="text" id="f-tags" placeholder="exterior, color">
+          </label>
+          <label class="fld">
+            <span class="fld-lbl">Author</span>
+            <input type="text" id="f-author" placeholder="Red Brush Painting">
+          </label>
+        </div>
+
+        <div class="side-card">
+          <div class="fld-lbl">Hero image</div>
+          <div id="hero-preview" class="hero-preview" hidden><img id="hero-img" alt=""></div>
+          <input type="text" id="f-hero" placeholder="Paste an image URL…">
+          <div class="hero-upload">
+            <button type="button" class="nw-btn small" id="btn-upload">Upload image</button>
+            <input type="file" id="f-file" accept="image/*" hidden>
+            <span id="upload-status" class="side-note"></span>
+          </div>
+          <label class="fld" style="margin-top:10px;">
+            <span class="fld-lbl">Image alt text</span>
+            <input type="text" id="f-heroalt" placeholder="A freshly painted home exterior">
+          </label>
+        </div>
+
+        <div class="side-card">
+          <div class="fld-lbl">Search &amp; social preview</div>
+          <div class="serp">
+            <div class="serp-url">redbrushpainting.com › news › <span id="serp-slug"></span></div>
+            <div class="serp-title" id="serp-title">Title</div>
+            <div class="serp-desc" id="serp-desc">Meta description…</div>
+          </div>
+          <div class="ogcard">
+            <div class="og-img" id="og-img"></div>
+            <div class="og-body">
+              <div class="og-site">REDBRUSHPAINTING.COM</div>
+              <div class="og-title" id="og-title">Title</div>
+              <div class="og-desc" id="og-desc">Meta description…</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-card" id="history-card" hidden>
+          <div class="fld-lbl">Version history</div>
+          <div class="side-note">Every change is saved automatically. Load an older version to review it — nothing changes until you save.</div>
+          <button type="button" class="nw-btn small" id="btn-history" style="margin-top:10px">Show versions</button>
+          <div id="history-list" class="nw-history"></div>
+        </div>
+
+        <div class="side-card">
+          <button class="nw-btn danger small" id="btn-delete" hidden>Delete article</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<!-- News assistant drawer (news-assistant.js) -->
+<aside id="asst" class="asst" aria-label="News assistant" hidden>
+  <div class="asst-head">
+    <div>
+      <div class="asst-title">✦ News assistant</div>
+      <div class="asst-context" id="asst-context"></div>
+    </div>
+    <div class="asst-head-actions">
+      <button type="button" class="nw-link" id="asst-new" title="Start a new conversation">New chat</button>
+      <button type="button" class="asst-x" id="asst-close" aria-label="Close assistant">✕</button>
+    </div>
+  </div>
+  <div class="asst-log" id="asst-log" aria-live="polite"></div>
+  <div class="asst-foot">
+    <div class="asst-prompts" id="asst-prompts"></div>
+    <div class="asst-status" id="asst-status" role="status"></div>
+    <div class="asst-compose">
+      <textarea id="asst-input" rows="1" placeholder="Ask, or say “Draft an article about…”" aria-label="Message the assistant"></textarea>
+      <button type="button" class="nw-btn primary" id="asst-send">Send</button>
+    </div>
+    <div class="asst-fine">Enter to send · Shift+Enter for a new line · Never publishes or overwrites — you decide.</div>
+  </div>
+</aside>
+
+<script type="module" src="news.js"></script>
+
+</body>
+</html>

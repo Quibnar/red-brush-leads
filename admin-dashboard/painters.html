@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Red Brush — Admin Dashboard — Painters</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="seo.css">
+</head>
+<body>
+<script src="sidebar.js"></script>
+
+<header class="sticky-header">
+</header>
+
+<main class="sx-main">
+  <!-- LIST -->
+  <section id="view-list">
+    <div class="sx-topbar">
+      <div>
+        <h1>Painters</h1>
+        <p class="sx-sub">The vetted pros behind every profile and city × service page. A city × service page publishes only when a <strong>vetted</strong> painter lists that service and that city.</p>
+      </div>
+      <button class="sx-btn primary" id="btn-new">+ Add painter</button>
+    </div>
+    <div class="sx-card">
+      <table class="sx-table">
+        <thead><tr><th>Painter</th><th>Status</th><th class="hide-sm">Services</th><th class="hide-sm">Areas</th><th>Rating</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" class="sx-empty" hidden></div>
+    </div>
+  </section>
+
+  <!-- EDITOR -->
+  <section id="view-edit" hidden>
+    <div class="sx-topbar">
+      <button class="sx-link" id="btn-back">← All painters</button>
+      <div style="display:flex;gap:8px;">
+        <button class="sx-btn" id="btn-seed" hidden>+ Seed review</button>
+        <button class="sx-btn danger" id="btn-del" hidden>Delete</button>
+        <button class="sx-btn primary" id="btn-save">Save painter</button>
+      </div>
+    </div>
+
+    <div class="sx-panel">
+      <div class="fld-row">
+        <div class="fld"><span class="fld-lbl">Name</span><input type="text" id="f-name" placeholder="e.g. Red Brush Crew"></div>
+        <div class="fld"><span class="fld-lbl">Slug <span class="fld-hint" id="slug-hint">auto from name</span></span><input type="text" id="f-slug" placeholder="red-brush-crew"></div>
+      </div>
+      <div class="fld"><span class="fld-lbl">Bio</span><textarea id="f-bio" rows="4" placeholder="Short description of the painter / crew, their experience and specialties."></textarea></div>
+      <div class="fld"><span class="fld-lbl">Photo URLs <span class="fld-hint">one per line</span></span><textarea id="f-photos" rows="2" placeholder="https://…/photo1.jpg"></textarea></div>
+      <div class="fld-row">
+        <div class="fld"><span class="fld-lbl">Vetting status</span><select id="f-status"><option value="pending">Pending</option><option value="vetted">Vetted</option></select></div>
+        <div class="fld"><span class="fld-lbl">Rating <span class="fld-hint">(derived from reviews)</span></span><input type="text" id="f-rating" disabled></div>
+      </div>
+    </div>
+
+    <div class="sx-panel">
+      <h2>Contact <span class="fld-hint" style="font-weight:400;">— for instant lead alerts; never shown publicly</span></h2>
+      <div class="fld-row">
+        <div class="fld"><span class="fld-lbl">Alert email</span><input type="text" id="f-contactemail" placeholder="painter@example.com"></div>
+        <div class="fld"><span class="fld-lbl">Alert phone <span class="fld-hint">optional</span></span><input type="text" id="f-contactphone" placeholder="(916) 555-0123"></div>
+      </div>
+    </div>
+
+    <div class="sx-panel">
+      <h2>Vetting badges</h2>
+      <div class="fld-row">
+        <div class="fld"><span class="fld-lbl">CSLB license #</span><input type="text" id="f-license" placeholder="e.g. 1234567"></div>
+        <div class="fld"><span class="fld-lbl">Vetting date</span><input type="date" id="f-vetdate"></div>
+      </div>
+      <div style="display:flex;gap:24px;">
+        <label class="chk"><input type="checkbox" id="f-insurance"> Insured</label>
+        <label class="chk"><input type="checkbox" id="f-bgcheck"> Background checked</label>
+        <label class="chk"><input type="checkbox" id="f-active" checked> Active</label>
+      </div>
+    </div>
+
+    <div class="sx-panel">
+      <h2>Services offered</h2>
+      <div class="chk-grid" id="services-grid"></div>
+    </div>
+
+    <div class="sx-panel">
+      <h2>Service areas (cities)</h2>
+      <div class="chk-grid" id="cities-grid"></div>
+    </div>
+    <div id="edit-msg" class="sx-ok" hidden></div>
+  </section>
+</main>
+
+<!-- Seed-review modal -->
+<div id="sx-modal" class="sx-modal" hidden>
+  <div class="sx-modal-card">
+    <h3 id="sx-modal-title">Seed a review</h3>
+    <div id="sx-modal-body"></div>
+    <div id="sx-modal-err" class="sx-err" hidden></div>
+    <div class="sx-actions">
+      <button class="sx-btn" id="sx-modal-cancel">Cancel</button>
+      <button class="sx-btn primary" id="sx-modal-save">Add review</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="painters.js"></script>
+</body>
+</html>

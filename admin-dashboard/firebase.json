@@ -1,0 +1,18 @@
+{
+  "hosting": {
+    "site": "red-brush-admin",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "README.md",
+      "*.zip"
+    ],
+    "cleanUrls": false,
+    "trailingSlash": false,
+    "headers": [
+      { "source": "**/*.@(html|js|css)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    ]
+  }
+}

@@ -1,0 +1,981 @@
+[
+  {
+    "slug": "sacramento",
+    "name": "Sacramento",
+    "county": "Sacramento County",
+    "neighbors": [
+      "elk-grove",
+      "rancho-cordova",
+      "citrus-heights"
+    ],
+    "active": true,
+    "content": {
+      "seo": {
+        "title": "Sacramento House Painters | 3–4 Vetted Quotes, Free",
+        "description": "Get free quotes from 3–4 vetted, licensed Sacramento painters — from historic Land Park and East Sac homes to newer Natomas builds. No spam, no obligation.",
+        "ogDescription": "Free quotes from 3–4 vetted local painters for your Sacramento repaint — historic homes to new builds.",
+        "twitterDescription": "Free quotes from 3–4 vetted local painters for your Sacramento repaint project."
+      },
+      "schema": {
+        "areaServedCity": "Sacramento",
+        "containedInPlace": "Sacramento County, CA",
+        "description": "Red Brush matches Sacramento homeowners with up to 3–4 vetted, licensed local painters for exterior repainting, interior painting, and cabinet refinishing. Free quotes, no obligation."
+      },
+      "hero": {
+        "backgroundImage": "/stock/exterior_3.jpg",
+        "badge": "Trusted House Painters in Sacramento",
+        "titleLead": "Sacramento’s",
+        "titleEmphasis": "Trusted House Painters.",
+        "subtitle": "One request, up to four competing quotes from vetted, licensed Sacramento painters — from central-grid Craftsmans to Natomas stucco. No spam, no obligation."
+      },
+      "services": [
+        {
+          "icon": "Refresh",
+          "title": "Exterior Repainting",
+          "body": "From Land Park bungalows to Natomas stucco, Sacramento’s long, UV-heavy summers are hard on exterior paint — get competing quotes for fade-resistant finishes built to last."
+        },
+        {
+          "icon": "Heart",
+          "title": "Historic & Older Homes",
+          "body": "East Sacramento, Curtis Park, and Midtown homes built before 1978 need careful, lead-safe prep — matched to painters who do it the right way."
+        },
+        {
+          "icon": "Grid",
+          "title": "Cabinet Refinishing",
+          "body": "Kitchen and bath cabinet refinishing that updates a room without a full remodel. Matched to painters who specialize in fine finish work."
+        },
+        {
+          "icon": "Search",
+          "title": "Interior Repainting",
+          "body": "Whole-home refreshes, accent walls, and color changes — quoted by vetted local painters who show up on time and protect your home."
+        }
+      ],
+      "servicesHeader": {
+        "title": "Built for Sacramento homes.",
+        "subtitle": "From historic East Sacramento and Land Park homes to newer Natomas builds — matched to painters equipped for the job."
+      },
+      "whyHeader": {
+        "label": "Why Sacramento Homeowners Choose Us",
+        "title": "Fewer calls. Better painters.",
+        "subtitle": "Red Brush isn’t a call center. It’s a vetted, capped, homeowner-first way to get your repaint quoted."
+      },
+      "trustCards": [
+        {
+          "icon": "Lock",
+          "t": "Licensed & Insured",
+          "b": "Every matched painter is verified before they can receive your request."
+        },
+        {
+          "icon": "Clock",
+          "t": "Fast Estimates",
+          "b": "Most Sacramento homeowners hear back the same day."
+        },
+        {
+          "icon": "NoSpam",
+          "t": "No Spam, Ever",
+          "b": "A hard cap of 3–4 painters. Your info is never resold."
+        },
+        {
+          "icon": "Pin",
+          "t": "Local Focus",
+          "b": "Painters who know Sacramento’s historic homes, stucco, HOAs, and finishes."
+        }
+      ],
+      "cta": {
+        "title": "Ready to repaint your Sacramento home?",
+        "subtitle": "Tell us about your project and get matched with up to four vetted local painters — in about two minutes."
+      }
+    },
+    "lastmod": "2026-10-06"
+  },
+  {
+    "slug": "elk-grove",
+    "name": "Elk Grove",
+    "county": "Sacramento County",
+    "neighbors": [
+      "sacramento",
+      "rancho-cordova"
+    ],
+    "active": true,
+    "content": {
+      "seo": {
+        "title": "Elk Grove House Painters | 3–4 Vetted Quotes, Free",
+        "description": "Get free quotes from 3–4 vetted, licensed Elk Grove painters for interior and exterior repainting, cabinet refinishing, and more. No spam, no obligation.",
+        "ogDescription": "Free quotes from 3–4 vetted local painters for your Elk Grove repaint — interior, exterior, and cabinet refinishing.",
+        "twitterDescription": "Free quotes from 3–4 vetted local painters for your Elk Grove repaint project."
+      },
+      "schema": {
+        "areaServedCity": "Elk Grove",
+        "containedInPlace": "Sacramento County, CA",
+        "description": "Red Brush matches Elk Grove homeowners with up to 3–4 vetted, licensed local painters for exterior repainting, interior painting, and cabinet refinishing. Free quotes, no obligation."
+      },
+      "hero": {
+        "backgroundImage": "/stock/exterior_2.jpg",
+        "badge": "Trusted House Painters in Elk Grove",
+        "titleLead": "Elk Grove's",
+        "titleEmphasis": "Trusted House Painters.",
+        "subtitle": "One request, up to four competing quotes from vetted, licensed Elk Grove painters. Interior and exterior repaints, cabinets, and more — no spam, no obligation."
+      },
+      "services": [
+        {
+          "icon": "Refresh",
+          "title": "Exterior Repainting",
+          "body": "Sun-worn stucco, faded siding, or tired trim on Elk Grove’s family homes — get competing quotes for durable, weather-ready finishes that last."
+        },
+        {
+          "icon": "Grid",
+          "title": "Cabinet Refinishing",
+          "body": "Kitchen and bath cabinet refinishing that updates a room without a full remodel. Matched to painters who specialize in fine finish work."
+        },
+        {
+          "icon": "Heart",
+          "title": "Newer & HOA Homes",
+          "body": "Laguna West, East Franklin, and newer builds with HOA color rules — matched to painters who know the guidelines and get approvals right."
+        },
+        {
+          "icon": "Search",
+          "title": "Interior Repainting",
+          "body": "Whole-home refreshes, accent walls, and color changes — quoted by vetted local painters who show up on time and protect your home."
+        }
+      ],
+      "servicesHeader": {
+        "title": "Built for Elk Grove homes.",
+        "subtitle": "From Laguna West family homes to newer builds off Kammerer Road — matched to painters equipped for the job."
+      },
+      "whyHeader": {
+        "label": "Why Elk Grove Homeowners Choose Us",
+        "title": "Fewer calls. Better painters.",
+        "subtitle": "Red Brush isn’t a call center. It’s a vetted, capped, homeowner-first way to get your repaint quoted."
+      },
+      "trustCards": [
+        {
+          "icon": "Lock",
+          "t": "Licensed & Insured",
+          "b": "Every matched painter is verified before they can receive your request."
+        },
+        {
+          "icon": "Clock",
+          "t": "Fast Estimates",
+          "b": "Most Elk Grove homeowners hear back the same day."
+        },
+        {
+          "icon": "NoSpam",
+          "t": "No Spam, Ever",
+          "b": "A hard cap of 3–4 painters. Your info is never resold."
+        },
+        {
+          "icon": "Pin",
+          "t": "Local Focus",
+          "b": "Painters who know Elk Grove homes, HOAs, and finishes."
+        }
+      ],
+      "cta": {
+        "title": "Ready to repaint your Elk Grove home?",
+        "subtitle": "Tell us about your project and get matched with up to four vetted local painters — in about two minutes."
+      },
+      "localHeading": "House painting in Elk Grove",
+      "localIntro": [
+        "Elk Grove is one of the fastest-growing cities in the Sacramento region, and most of its housing reflects that — stucco-clad tract and semi-custom homes built from the 1990s through today across Laguna, Laguna West, East Franklin, and the newer neighborhoods south toward Kammerer Road. A lot of homes, a lot of similar exterior surfaces, and all of them facing the same thing: the Sacramento Valley sun.",
+        "Those long, hot, dry summers are hard on exterior paint. South- and west-facing stucco walls take the most UV and are usually the first to fade, chalk, and show hairline cracking — which is why many Elk Grove homeowners end up repainting the exterior roughly every 7 to 10 years, sooner on the sun-blasted elevations. A good crew pressure-washes, patches stucco cracks, caulks, and spot-primes before rolling on a quality UV-resistant exterior coat, so the finish actually survives those summers instead of chalking off in a few seasons.",
+        "A large share of Elk Grove sits inside planned communities with HOAs, and many of them require written approval before you repaint — often from a pre-approved color palette. Painters who work in Elk Grove regularly know how to handle that submittal and keep your colors inside the guidelines, so an approval step doesn't stall the project.",
+        "Inside, the most common requests are whole-home refreshes before a sale, neutral repaints to undo a previous owner's bold color choices, and kitchen cabinet refinishing — a way to modernize a kitchen for a fraction of a full remodel. Whatever the project, one request to Red Brush puts it in front of up to three or four vetted, licensed Elk Grove painters who compete for the work, so you compare real quotes instead of chasing estimates one phone call at a time."
+      ],
+      "faqs": [
+        {
+          "q": "What affects the cost of painting a house in Elk Grove?",
+          "a": "A few things drive it: the size of the home and number of stories, how much prep and repair the surfaces need — patching stucco cracks, replacing failed caulk, sanding and spot-priming — whether it's an interior, exterior, or cabinet project, and the grade of paint you choose. Two homes on the same street can come back with different quotes based on condition alone. That's why the most accurate way to know your number is to compare a few real quotes on your actual home rather than rely on a regional average, and that's exactly what Red Brush is set up to do: up to three or four competing quotes from vetted local painters, free."
+        },
+        {
+          "q": "Do I need HOA approval to repaint my Elk Grove home?",
+          "a": "In many Elk Grove planned communities, yes — the HOA often requires written approval and may limit you to an approved color palette. You usually don't need a city permit for a standard repaint, but the HOA step matters. Painters who regularly work in Elk Grove are used to this and can help you choose colors that stay within the rules."
+        },
+        {
+          "q": "How often should I repaint my home's exterior in Elk Grove?",
+          "a": "Because of the intense Valley sun, most Elk Grove exteriors need repainting about every 7 to 10 years — sooner for south- and west-facing walls that fade and chalk first, a bit longer for shaded or recently well-prepped surfaces. If you're seeing fading, chalky residue when you rub the wall, or hairline cracks in the stucco, it's time to get it quoted."
+        },
+        {
+          "q": "Do Elk Grove painters handle cabinet refinishing?",
+          "a": "Yes. Cabinet refinishing is one of the most popular requests in Elk Grove because it updates a kitchen without a full remodel. When you tell us it's a cabinet project, we match you with painters who specialize in fine finish work rather than general wall painting."
+        },
+        {
+          "q": "How fast will I hear back?",
+          "a": "Most Elk Grove homeowners hear from matched painters within a few hours, and often the same day. You get up to three or four competing quotes — never a flood of calls — so you can compare and choose at your own pace."
+        },
+        {
+          "q": "Is Red Brush really free?",
+          "a": "Yes. Requesting quotes through Red Brush is completely free, with no obligation. You're never charged, and your phone number is never resold to lead aggregators — a hard cap of three to four vetted local painters, and that's it."
+        }
+      ]
+    },
+    "lastmod": "2026-08-17"
+  },
+  {
+    "slug": "roseville",
+    "name": "Roseville",
+    "county": "Placer County",
+    "neighbors": [
+      "rocklin",
+      "granite-bay",
+      "citrus-heights"
+    ],
+    "active": true,
+    "content": {
+      "seo": {
+        "title": "Roseville House Painters | 3–4 Vetted Quotes, Free",
+        "description": "Get free quotes from 3–4 vetted, licensed Roseville painters for interior and exterior repainting and cabinet refinishing — Fiddyment Farm to Sun City. No spam, no obligation.",
+        "ogDescription": "Free quotes from 3–4 vetted local painters for your Roseville repaint — interior, exterior, and cabinets.",
+        "twitterDescription": "Free quotes from 3–4 vetted local painters for your Roseville repaint project."
+      },
+      "schema": {
+        "areaServedCity": "Roseville",
+        "containedInPlace": "Placer County, CA",
+        "description": "Red Brush matches Roseville homeowners with up to 3–4 vetted, licensed local painters for exterior repainting, interior painting, and cabinet refinishing. Free quotes, no obligation."
+      },
+      "hero": {
+        "backgroundImage": "/stock/exterior_4.jpg",
+        "badge": "Trusted House Painters in Roseville",
+        "titleLead": "Roseville’s",
+        "titleEmphasis": "Trusted House Painters.",
+        "subtitle": "One request, up to four competing quotes from vetted, licensed Roseville painters — from West Roseville tract homes to Sun City. No spam, no obligation."
+      },
+      "services": [
+        {
+          "icon": "Refresh",
+          "title": "Exterior Repainting",
+          "body": "Sun-worn stucco and faded trim on Fiddyment Farm and West Roseville tract homes — get competing quotes for durable, weather-ready finishes that last through Placer County summers."
+        },
+        {
+          "icon": "Heart",
+          "title": "Newer & HOA Homes",
+          "body": "Fiddyment Farm, Sun City, and newer builds with HOA color rules — matched to painters who know the guidelines and get approvals right."
+        },
+        {
+          "icon": "Grid",
+          "title": "Cabinet Refinishing",
+          "body": "Kitchen and bath cabinet refinishing that updates a room without a full remodel. Matched to painters who specialize in fine finish work."
+        },
+        {
+          "icon": "Search",
+          "title": "Interior Repainting",
+          "body": "Whole-home refreshes, accent walls, and color changes — quoted by vetted local painters who show up on time and protect your home."
+        }
+      ],
+      "servicesHeader": {
+        "title": "Built for Roseville homes.",
+        "subtitle": "From the newer West Roseville and Fiddyment Farm builds to Sun City — matched to painters equipped for the job."
+      },
+      "whyHeader": {
+        "label": "Why Roseville Homeowners Choose Us",
+        "title": "Fewer calls. Better painters.",
+        "subtitle": "Red Brush isn’t a call center. It’s a vetted, capped, homeowner-first way to get your repaint quoted."
+      },
+      "trustCards": [
+        {
+          "icon": "Lock",
+          "t": "Licensed & Insured",
+          "b": "Every matched painter is verified before they can receive your request."
+        },
+        {
+          "icon": "Clock",
+          "t": "Fast Estimates",
+          "b": "Most Roseville homeowners hear back the same day."
+        },
+        {
+          "icon": "NoSpam",
+          "t": "No Spam, Ever",
+          "b": "A hard cap of 3–4 painters. Your info is never resold."
+        },
+        {
+          "icon": "Pin",
+          "t": "Local Focus",
+          "b": "Painters who know Roseville homes, HOAs, and finishes."
+        }
+      ],
+      "cta": {
+        "title": "Ready to repaint your Roseville home?",
+        "subtitle": "Tell us about your project and get matched with up to four vetted local painters — in about two minutes."
+      }
+    },
+    "lastmod": "2026-10-06"
+  },
+  {
+    "slug": "folsom",
+    "name": "Folsom",
+    "county": "Sacramento County",
+    "neighbors": [
+      "el-dorado-hills",
+      "granite-bay",
+      "rancho-cordova"
+    ],
+    "active": true,
+    "content": {
+      "seo": {
+        "title": "Folsom House Painters | 3–4 Vetted Quotes, Free",
+        "description": "Get free quotes from 3–4 vetted, licensed Folsom painters — from the historic district to Empire Ranch and Broadstone. Interior, exterior, cabinets. No spam, no obligation.",
+        "ogDescription": "Free quotes from 3–4 vetted local painters for your Folsom repaint — historic district to Empire Ranch.",
+        "twitterDescription": "Free quotes from 3–4 vetted local painters for your Folsom repaint project."
+      },
+      "schema": {
+        "areaServedCity": "Folsom",
+        "containedInPlace": "Sacramento County, CA",
+        "description": "Red Brush matches Folsom homeowners with up to 3–4 vetted, licensed local painters for exterior repainting, interior painting, and cabinet refinishing. Free quotes, no obligation."
+      },
+      "hero": {
+        "backgroundImage": "/stock/exterior_1.jpg",
+        "badge": "Trusted House Painters in Folsom",
+        "titleLead": "Folsom’s",
+        "titleEmphasis": "Trusted House Painters.",
+        "subtitle": "One request, up to four competing quotes from vetted, licensed Folsom painters — from the historic district to Empire Ranch and Broadstone. No spam, no obligation."
+      },
+      "services": [
+        {
+          "icon": "Refresh",
+          "title": "Exterior Repainting",
+          "body": "Empire Ranch and Broadstone stucco takes a beating under Folsom’s intense, lake-adjacent summer sun — get competing quotes for fade-resistant finishes built to last."
+        },
+        {
+          "icon": "Heart",
+          "title": "Historic District Homes",
+          "body": "Older homes in Folsom’s historic district need careful prep and the right products — matched to painters who respect period detail and do it right."
+        },
+        {
+          "icon": "Grid",
+          "title": "Cabinet Refinishing",
+          "body": "Kitchen and bath cabinet refinishing that updates a room without a full remodel. Matched to painters who specialize in fine finish work."
+        },
+        {
+          "icon": "Search",
+          "title": "Interior Repainting",
+          "body": "Whole-home refreshes, accent walls, and color changes — quoted by vetted local painters who show up on time and protect your home."
+        }
+      ],
+      "servicesHeader": {
+        "title": "Built for Folsom homes.",
+        "subtitle": "From Folsom’s historic district to Empire Ranch and Broadstone — matched to painters equipped for the job."
+      },
+      "whyHeader": {
+        "label": "Why Folsom Homeowners Choose Us",
+        "title": "Fewer calls. Better painters.",
+        "subtitle": "Red Brush isn’t a call center. It’s a vetted, capped, homeowner-first way to get your repaint quoted."
+      },
+      "trustCards": [
+        {
+          "icon": "Lock",
+          "t": "Licensed & Insured",
+          "b": "Every matched painter is verified before they can receive your request."
+        },
+        {
+          "icon": "Clock",
+          "t": "Fast Estimates",
+          "b": "Most Folsom homeowners hear back the same day."
+        },
+        {
+          "icon": "NoSpam",
+          "t": "No Spam, Ever",
+          "b": "A hard cap of 3–4 painters. Your info is never resold."
+        },
+        {
+          "icon": "Pin",
+          "t": "Local Focus",
+          "b": "Painters who know Folsom homes, HOAs, and finishes."
+        }
+      ],
+      "cta": {
+        "title": "Ready to repaint your Folsom home?",
+        "subtitle": "Tell us about your project and get matched with up to four vetted local painters — in about two minutes."
+      }
+    },
+    "lastmod": "2026-10-06"
+  },
+  {
+    "slug": "citrus-heights",
+    "name": "Citrus Heights",
+    "county": "Sacramento County",
+    "neighbors": [
+      "roseville",
+      "rocklin",
+      "sacramento"
+    ],
+    "active": true,
+    "content": {
+      "seo": {
+        "title": "Citrus Heights House Painters | 3–4 Vetted Quotes, Free",
+        "description": "Get free quotes from 3–4 vetted, licensed Citrus Heights painters for exterior and interior repainting and cabinet refinishing — Sunrise to Sylvan. No spam, no obligation.",
+        "ogDescription": "Free quotes from 3–4 vetted local painters for your Citrus Heights repaint — exterior, interior, and cabinets.",
+        "twitterDescription": "Free quotes from 3–4 vetted local painters for your Citrus Heights repaint project."
+      },
+      "schema": {
+        "areaServedCity": "Citrus Heights",
+        "containedInPlace": "Sacramento County, CA",
+        "description": "Red Brush matches Citrus Heights homeowners with up to 3–4 vetted, licensed local painters for exterior repainting, interior painting, and cabinet refinishing. Free quotes, no obligation."
+      },
+      "hero": {
+        "backgroundImage": "/stock/exterior_2.jpg",
+        "badge": "Trusted House Painters in Citrus Heights",
+        "titleLead": "Citrus Heights’s",
+        "titleEmphasis": "Trusted House Painters.",
+        "subtitle": "One request, up to four competing quotes from vetted, licensed Citrus Heights painters — from Sunrise to Sylvan-Old Auburn. No spam, no obligation."
+      },
+      "services": [
+        {
+          "icon": "Refresh",
+          "title": "Exterior Repainting",
+          "body": "Established Sunrise and Sylvan ranch homes with sun-worn siding and tired trim — get competing quotes for durable, weather-ready finishes that refresh the whole exterior."
+        },
+        {
+          "icon": "Heart",
+          "title": "Established Homes",
+          "body": "Citrus Heights’ 1970s and ’80s ranch homes often need real surface prep before paint — matched to painters who don’t cut corners on the parts you can’t see."
+        },
+        {
+          "icon": "Grid",
+          "title": "Cabinet Refinishing",
+          "body": "Kitchen and bath cabinet refinishing that updates a room without a full remodel. Matched to painters who specialize in fine finish work."
+        },
+        {
+          "icon": "Search",
+          "title": "Interior Repainting",
+          "body": "Whole-home refreshes, accent walls, and color changes — quoted by vetted local painters who show up on time and protect your home."
+        }
+      ],
+      "servicesHeader": {
+        "title": "Built for Citrus Heights homes.",
+        "subtitle": "From Sunrise-area ranch homes to the Sylvan-Old Auburn neighborhoods — matched to painters equipped for the job."
+      },
+      "whyHeader": {
+        "label": "Why Citrus Heights Homeowners Choose Us",
+        "title": "Fewer calls. Better painters.",
+        "subtitle": "Red Brush isn’t a call center. It’s a vetted, capped, homeowner-first way to get your repaint quoted."
+      },
+      "trustCards": [
+        {
+          "icon": "Lock",
+          "t": "Licensed & Insured",
+          "b": "Every matched painter is verified before they can receive your request."
+        },
+        {
+          "icon": "Clock",
+          "t": "Fast Estimates",
+          "b": "Most Citrus Heights homeowners hear back the same day."
+        },
+        {
+          "icon": "NoSpam",
+          "t": "No Spam, Ever",
+          "b": "A hard cap of 3–4 painters. Your info is never resold."
+        },
+        {
+          "icon": "Pin",
+          "t": "Local Focus",
+          "b": "Painters who know Citrus Heights homes, established neighborhoods, and finishes."
+        }
+      ],
+      "cta": {
+        "title": "Ready to repaint your Citrus Heights home?",
+        "subtitle": "Tell us about your project and get matched with up to four vetted local painters — in about two minutes."
+      }
+    },
+    "lastmod": "2026-10-06"
+  },
+  {
+    "slug": "rancho-cordova",
+    "name": "Rancho Cordova",
+    "county": "Sacramento County",
+    "neighbors": [
+      "sacramento",
+      "folsom",
+      "elk-grove"
+    ],
+    "active": true,
+    "content": {
+      "seo": {
+        "title": "Rancho Cordova House Painters | 3–4 Vetted Quotes, Free",
+        "description": "Get free quotes from 3–4 vetted, licensed Rancho Cordova painters for interior and exterior repainting, cabinet refinishing, and more. No spam, no obligation.",
+        "ogDescription": "Free quotes from 3–4 vetted local painters for your Rancho Cordova repaint — interior, exterior, and cabinet refinishing.",
+        "twitterDescription": "Free quotes from 3–4 vetted local painters for your Rancho Cordova repaint project."
+      },
+      "schema": {
+        "areaServedCity": "Rancho Cordova",
+        "containedInPlace": "Sacramento County, CA",
+        "description": "Red Brush matches Rancho Cordova homeowners with up to 3–4 vetted, licensed local painters for exterior repainting, interior painting, and cabinet refinishing. Free quotes, no obligation."
+      },
+      "hero": {
+        "backgroundImage": "/stock/exterior_3.jpg",
+        "badge": "Trusted House Painters in Rancho Cordova",
+        "titleLead": "Rancho Cordova's",
+        "titleEmphasis": "Trusted House Painters.",
+        "subtitle": "One request, up to four competing quotes from vetted, licensed Rancho Cordova painters. Interior and exterior repaints, cabinets, and more — no spam, no obligation."
+      },
+      "services": [
+        {
+          "icon": "Refresh",
+          "title": "Exterior Repainting",
+          "body": "Refresh and protect sun-exposed exteriors — stucco, wood, and trim — with long-lasting finishes quoted by vetted local painters."
+        },
+        {
+          "icon": "Grid",
+          "title": "Cabinet Refinishing",
+          "body": "Kitchen and bath cabinet refinishing that transforms a room for a fraction of a remodel. Matched to painters who specialize in it."
+        },
+        {
+          "icon": "Heart",
+          "title": "Established & Gold River Homes",
+          "body": "From Anatolia and Sunridge to Gold River’s custom homes, older and premium properties alike — matched to crews equipped for the job."
+        },
+        {
+          "icon": "Search",
+          "title": "Interior Repainting",
+          "body": "Whole-home repaints and color updates, quoted by vetted local painters who protect your home and finish on schedule."
+        }
+      ],
+      "servicesHeader": {
+        "title": "Built for Rancho Cordova homes.",
+        "subtitle": "From Anatolia and Sunridge to Gold River’s custom homes — matched to painters equipped for the job."
+      },
+      "whyHeader": {
+        "label": "Why Rancho Cordova Homeowners Choose Us",
+        "title": "Fewer calls. Better painters.",
+        "subtitle": "Red Brush isn’t a call center. It’s a vetted, capped, homeowner-first way to get your repaint quoted."
+      },
+      "trustCards": [
+        {
+          "icon": "Lock",
+          "t": "Licensed & Insured",
+          "b": "Every matched painter is verified before they can receive your request."
+        },
+        {
+          "icon": "Clock",
+          "t": "Fast Estimates",
+          "b": "Most Rancho Cordova homeowners hear back the same day."
+        },
+        {
+          "icon": "NoSpam",
+          "t": "No Spam, Ever",
+          "b": "A hard cap of 3–4 painters. Your info is never resold."
+        },
+        {
+          "icon": "Pin",
+          "t": "Local Focus",
+          "b": "Painters who know Rancho Cordova homes and neighborhoods."
+        }
+      ],
+      "cta": {
+        "title": "Ready to repaint your Rancho Cordova home?",
+        "subtitle": "Tell us about your project and get matched with up to four vetted local painters — in about two minutes."
+      }
+    },
+    "lastmod": "2026-08-17"
+  },
+  {
+    "slug": "rocklin",
+    "name": "Rocklin",
+    "county": "Placer County",
+    "neighbors": [
+      "roseville",
+      "granite-bay"
+    ],
+    "active": true,
+    "content": {
+      "seo": {
+        "title": "Rocklin House Painters | 3–4 Vetted Quotes, Free",
+        "description": "Get free quotes from 3–4 vetted, licensed Rocklin painters for interior and exterior repainting and cabinet refinishing — Whitney Ranch to Stanford Ranch. No spam, no obligation.",
+        "ogDescription": "Free quotes from 3–4 vetted local painters for your Rocklin repaint — interior, exterior, and cabinets.",
+        "twitterDescription": "Free quotes from 3–4 vetted local painters for your Rocklin repaint project."
+      },
+      "schema": {
+        "areaServedCity": "Rocklin",
+        "containedInPlace": "Placer County, CA",
+        "description": "Red Brush matches Rocklin homeowners with up to 3–4 vetted, licensed local painters for exterior repainting, interior painting, and cabinet refinishing. Free quotes, no obligation."
+      },
+      "hero": {
+        "backgroundImage": "/stock/colors_1.jpg",
+        "badge": "Trusted House Painters in Rocklin",
+        "titleLead": "Rocklin’s",
+        "titleEmphasis": "Trusted House Painters.",
+        "subtitle": "One request, up to four competing quotes from vetted, licensed Rocklin painters — from Whitney Ranch to Stanford Ranch. No spam, no obligation."
+      },
+      "services": [
+        {
+          "icon": "Refresh",
+          "title": "Exterior Repainting",
+          "body": "Stanford Ranch and Whitney Ranch stucco under Rocklin’s hot, dry Placer County summers — get competing quotes for fade-resistant finishes built to last."
+        },
+        {
+          "icon": "Heart",
+          "title": "Newer & HOA Homes",
+          "body": "Whitney Ranch and newer builds with HOA color rules — matched to painters who know the guidelines and get approvals right."
+        },
+        {
+          "icon": "Grid",
+          "title": "Cabinet Refinishing",
+          "body": "Kitchen and bath cabinet refinishing that updates a room without a full remodel. Matched to painters who specialize in fine finish work."
+        },
+        {
+          "icon": "Search",
+          "title": "Interior Repainting",
+          "body": "Whole-home refreshes, accent walls, and color changes — quoted by vetted local painters who show up on time and protect your home."
+        }
+      ],
+      "servicesHeader": {
+        "title": "Built for Rocklin homes.",
+        "subtitle": "From Stanford Ranch to the newer Whitney Ranch builds — matched to painters equipped for the job."
+      },
+      "whyHeader": {
+        "label": "Why Rocklin Homeowners Choose Us",
+        "title": "Fewer calls. Better painters.",
+        "subtitle": "Red Brush isn’t a call center. It’s a vetted, capped, homeowner-first way to get your repaint quoted."
+      },
+      "trustCards": [
+        {
+          "icon": "Lock",
+          "t": "Licensed & Insured",
+          "b": "Every matched painter is verified before they can receive your request."
+        },
+        {
+          "icon": "Clock",
+          "t": "Fast Estimates",
+          "b": "Most Rocklin homeowners hear back the same day."
+        },
+        {
+          "icon": "NoSpam",
+          "t": "No Spam, Ever",
+          "b": "A hard cap of 3–4 painters. Your info is never resold."
+        },
+        {
+          "icon": "Pin",
+          "t": "Local Focus",
+          "b": "Painters who know Rocklin homes, HOAs, and finishes."
+        }
+      ],
+      "cta": {
+        "title": "Ready to repaint your Rocklin home?",
+        "subtitle": "Tell us about your project and get matched with up to four vetted local painters — in about two minutes."
+      }
+    },
+    "lastmod": "2026-10-06"
+  },
+  {
+    "slug": "lincoln",
+    "name": "Lincoln",
+    "county": "Placer County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "el-dorado-hills",
+    "name": "El Dorado Hills",
+    "county": "El Dorado County",
+    "neighbors": [
+      "folsom",
+      "granite-bay"
+    ],
+    "active": true,
+    "content": {
+      "seo": {
+        "title": "El Dorado Hills House Painters | 3–4 Vetted Quotes, Free",
+        "description": "Get free quotes from 3–4 vetted, licensed El Dorado Hills painters for exterior repainting, cabinet refinishing, and custom-home projects. No spam, no obligation.",
+        "ogDescription": "Free quotes from 3–4 vetted local painters for your El Dorado Hills repaint — exterior, interior, and cabinet refinishing.",
+        "twitterDescription": "Free quotes from 3–4 vetted local painters for your El Dorado Hills repaint project."
+      },
+      "schema": {
+        "areaServedCity": "El Dorado Hills",
+        "containedInPlace": "El Dorado County, CA",
+        "description": "Red Brush matches El Dorado Hills homeowners with up to 3–4 vetted, licensed local painters for exterior repainting, interior painting, and cabinet refinishing. Free quotes, no obligation."
+      },
+      "hero": {
+        "backgroundImage": "/stock/exterior_1.jpg",
+        "badge": "Premium Repainting in El Dorado Hills",
+        "titleLead": "El Dorado Hills'",
+        "titleEmphasis": "Trusted House Painters.",
+        "subtitle": "One request, up to four competing quotes from vetted, licensed El Dorado Hills painters. Exterior repaints, interiors, and cabinet refinishing — no spam, no obligation."
+      },
+      "services": [
+        {
+          "icon": "Refresh",
+          "title": "Exterior Repainting",
+          "body": "Faded stucco, sun-worn siding, or tired trim — get competing quotes to bring your home’s exterior back to life with premium, long-lasting finishes."
+        },
+        {
+          "icon": "Grid",
+          "title": "Cabinet Refinishing",
+          "body": "Kitchen and bath cabinet refinishing that transforms a room without a full remodel. Matched to painters who specialize in fine finish work."
+        },
+        {
+          "icon": "Heart",
+          "title": "Custom & Luxury Homes",
+          "body": "Serrano estates and custom builds deserve crews who’ve done the work before. We match large, detail-heavy projects to painters equipped for them."
+        },
+        {
+          "icon": "Search",
+          "title": "Interior Repainting",
+          "body": "Whole-home refreshes, accent walls, and color changes — quoted by vetted local painters who show up on time and protect your home."
+        }
+      ],
+      "servicesHeader": {
+        "title": "Built for El Dorado Hills homes.",
+        "subtitle": "From Serrano custom estates to family homes off Green Valley Road — matched to painters equipped for the job."
+      },
+      "whyHeader": {
+        "label": "Why El Dorado Hills Homeowners Choose Us",
+        "title": "Fewer calls. Better painters.",
+        "subtitle": "Red Brush isn’t a call center. It’s a vetted, capped, homeowner-first way to get your repaint quoted."
+      },
+      "trustCards": [
+        {
+          "icon": "Lock",
+          "t": "Licensed & Insured",
+          "b": "Every matched painter is verified before they can receive your request."
+        },
+        {
+          "icon": "Clock",
+          "t": "Fast Estimates",
+          "b": "Most El Dorado Hills homeowners hear back the same day."
+        },
+        {
+          "icon": "NoSpam",
+          "t": "No Spam, Ever",
+          "b": "A hard cap of 3–4 painters. Your info is never resold."
+        },
+        {
+          "icon": "Pin",
+          "t": "Local Focus",
+          "b": "Painters who know El Dorado Hills homes, HOAs, and finishes."
+        }
+      ],
+      "cta": {
+        "title": "Ready to repaint your El Dorado Hills home?",
+        "subtitle": "Tell us about your project and get matched with up to four vetted local painters — in about two minutes."
+      }
+    },
+    "lastmod": "2026-08-13"
+  },
+  {
+    "slug": "granite-bay",
+    "name": "Granite Bay",
+    "county": "Placer County",
+    "neighbors": [
+      "roseville",
+      "rocklin",
+      "folsom",
+      "el-dorado-hills"
+    ],
+    "active": true,
+    "content": {
+      "seo": {
+        "title": "Granite Bay House Painters | 3–4 Vetted Quotes, Free",
+        "description": "Get free quotes from 3–4 vetted, licensed Granite Bay painters for exterior repainting, cabinet refinishing, and estate-home projects. No spam, no obligation.",
+        "ogDescription": "Free quotes from 3–4 vetted local painters for your Granite Bay repaint — exterior, interior, and cabinet refinishing.",
+        "twitterDescription": "Free quotes from 3–4 vetted local painters for your Granite Bay repaint project."
+      },
+      "schema": {
+        "areaServedCity": "Granite Bay",
+        "containedInPlace": "Placer County, CA",
+        "description": "Red Brush matches Granite Bay homeowners with up to 3–4 vetted, licensed local painters for exterior repainting, interior painting, and cabinet refinishing. Free quotes, no obligation."
+      },
+      "hero": {
+        "backgroundImage": "/stock/interior_1.jpg",
+        "badge": "Premium Repainting in Granite Bay",
+        "titleLead": "Granite Bay's",
+        "titleEmphasis": "Trusted House Painters.",
+        "subtitle": "One request, up to four competing quotes from vetted, licensed Granite Bay painters. Estate exteriors, interiors, and cabinet refinishing — no spam, no obligation."
+      },
+      "services": [
+        {
+          "icon": "Refresh",
+          "title": "Exterior Repainting",
+          "body": "Protect and refresh large custom exteriors — stucco, wood, and trim — with premium finishes quoted by painters who work on Granite Bay estates."
+        },
+        {
+          "icon": "Grid",
+          "title": "Cabinet Refinishing",
+          "body": "High-end kitchen and cabinetry refinishing with fine, durable finishes — matched to painters who specialize in detail work."
+        },
+        {
+          "icon": "Heart",
+          "title": "Custom & Estate Homes",
+          "body": "Larger square footage and premium materials call for experienced crews. We route estate-scale projects to painters equipped for them."
+        },
+        {
+          "icon": "Search",
+          "title": "Interior Repainting",
+          "body": "Whole-home repaints and color updates, quoted by vetted local painters who protect your home and finish on schedule."
+        }
+      ],
+      "servicesHeader": {
+        "title": "Built for Granite Bay estates.",
+        "subtitle": "From Los Lagos custom homes to properties near Folsom Lake — matched to painters equipped for premium, large-scale work."
+      },
+      "whyHeader": {
+        "label": "Why Granite Bay Homeowners Choose Us",
+        "title": "Fewer calls. Better painters.",
+        "subtitle": "Red Brush isn’t a call center. It’s a vetted, capped, homeowner-first way to get your repaint quoted."
+      },
+      "trustCards": [
+        {
+          "icon": "Lock",
+          "t": "Licensed & Insured",
+          "b": "Every matched painter is verified before they can receive your request."
+        },
+        {
+          "icon": "Clock",
+          "t": "Fast Estimates",
+          "b": "Most Granite Bay homeowners hear back the same day."
+        },
+        {
+          "icon": "NoSpam",
+          "t": "No Spam, Ever",
+          "b": "A hard cap of 3–4 painters. Your info is never resold."
+        },
+        {
+          "icon": "Pin",
+          "t": "Local Focus",
+          "b": "Painters experienced with Granite Bay estates and finishes."
+        }
+      ],
+      "cta": {
+        "title": "Ready to repaint your Granite Bay home?",
+        "subtitle": "Tell us about your project and get matched with up to four vetted local painters — in about two minutes."
+      }
+    },
+    "lastmod": "2026-08-13"
+  },
+  {
+    "slug": "fair-oaks",
+    "name": "Fair Oaks",
+    "county": "Sacramento County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "carmichael",
+    "name": "Carmichael",
+    "county": "Sacramento County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "orangevale",
+    "name": "Orangevale",
+    "county": "Sacramento County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "antelope",
+    "name": "Antelope",
+    "county": "Sacramento County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "north-highlands",
+    "name": "North Highlands",
+    "county": "Sacramento County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "rio-linda",
+    "name": "Rio Linda",
+    "county": "Sacramento County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "loomis",
+    "name": "Loomis",
+    "county": "Placer County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "auburn",
+    "name": "Auburn",
+    "county": "Placer County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "cameron-park",
+    "name": "Cameron Park",
+    "county": "El Dorado County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "shingle-springs",
+    "name": "Shingle Springs",
+    "county": "El Dorado County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "placerville",
+    "name": "Placerville",
+    "county": "El Dorado County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "west-sacramento",
+    "name": "West Sacramento",
+    "county": "Yolo County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "davis",
+    "name": "Davis",
+    "county": "Yolo County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "woodland",
+    "name": "Woodland",
+    "county": "Yolo County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "galt",
+    "name": "Galt",
+    "county": "Sacramento County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "wilton",
+    "name": "Wilton",
+    "county": "Sacramento County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "rancho-murieta",
+    "name": "Rancho Murieta",
+    "county": "Sacramento County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "gold-river",
+    "name": "Gold River",
+    "county": "Sacramento County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "natomas",
+    "name": "Natomas",
+    "county": "Sacramento County",
+    "neighbors": [],
+    "active": true
+  },
+  {
+    "slug": "arden-arcade",
+    "name": "Arden-Arcade",
+    "county": "Sacramento County",
+    "neighbors": [],
+    "active": true
+  }
+]

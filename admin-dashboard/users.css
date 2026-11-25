@@ -1,0 +1,102 @@
+/* Red Brush Admin — Users panel. Reuses the shared tokens from style.css
+   (--cream, --ink, --ink-muted, --line, --rb-red, --rb-red-dark). */
+
+.users-main { max-width: 1080px; margin: 0 auto; padding: 28px 24px 80px; }
+
+.users-topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.users-topbar h1 { margin: 0 0 4px; font-size: 1.5rem; color: var(--ink, #262220); }
+.users-sub { margin: 0; color: var(--ink-muted, #8a8078); font-size: .92rem; max-width: 560px; }
+
+/* Buttons */
+.us-btn {
+  font: inherit; font-weight: 700; font-size: .86rem; padding: 9px 16px; border-radius: 8px;
+  border: 1px solid var(--line, #e8e0d6); background: #fff; color: var(--ink, #262220);
+  cursor: pointer; transition: background .15s, border-color .15s, opacity .15s; white-space: nowrap;
+}
+.us-btn:hover { background: #f7f4ef; }
+.us-btn.primary { background: var(--rb-red, #b3261e); border-color: var(--rb-red, #b3261e); color: #fff; }
+.us-btn.primary:hover { background: var(--rb-red-dark, #7d1712); }
+.us-btn.small { padding: 5px 10px; font-size: .78rem; }
+.us-btn.danger { color: var(--rb-red-dark, #7d1712); border-color: #f0cfcc; }
+.us-btn.danger:hover { background: #fbeceb; }
+.us-btn:disabled { opacity: .55; cursor: default; }
+
+/* Add-user panel */
+.add-panel { background: #fff; border: 1px solid var(--line, #e8e0d6); border-radius: 12px; padding: 22px 22px 20px; margin-bottom: 24px; }
+.add-panel h2 { margin: 0 0 4px; font-size: 1.08rem; color: var(--ink, #262220); }
+.add-note { margin: 0 0 16px; font-size: .86rem; color: var(--ink-muted, #8a8078); }
+.add-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+.fld { display: flex; flex-direction: column; gap: 6px; }
+.fld-lbl { font-size: .8rem; font-weight: 700; color: var(--ink, #262220); }
+.fld-hint { font-weight: 500; color: var(--ink-muted, #8a8078); }
+.fld input[type="email"], .fld input[type="text"] {
+  font: inherit; font-size: .9rem; padding: 10px 12px; border: 1px solid var(--line, #e8e0d6);
+  border-radius: 8px; background: #fff; color: var(--ink, #262220);
+}
+.fld input:focus { outline: none; border-color: var(--rb-red, #b3261e); }
+.fld-check { flex-direction: row; align-items: center; gap: 9px; }
+.fld-check input { width: 17px; height: 17px; accent-color: var(--rb-red, #b3261e); }
+.fld-check span { font-size: .88rem; color: var(--ink, #262220); }
+.add-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+.add-result {
+  margin-top: 16px; background: #e9f5ec; border: 1px solid #bfe3c8; border-radius: 8px;
+  padding: 13px 14px; font-size: .86rem; color: #234b2c;
+}
+.add-result strong { color: #1c3d24; }
+.cred-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.cred-box { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #fff; border: 1px solid #bfe3c8; border-radius: 6px; padding: 5px 9px; font-size: .84rem; }
+
+.us-err {
+  margin-top: 14px; background: #fbeceb; border: 1px solid #f3cfcc; border-radius: 8px;
+  padding: 10px 12px; font-size: .85rem; color: var(--rb-red-dark, #7d1712);
+}
+
+/* Table */
+.users-table-wrap { background: #fff; border: 1px solid var(--line, #e8e0d6); border-radius: 12px; overflow: hidden; }
+.us-loading, .us-empty { padding: 28px 22px; color: var(--ink-muted, #8a8078); font-size: .9rem; }
+.users-table { width: 100%; border-collapse: collapse; }
+.users-table th {
+  text-align: left; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--ink-muted, #8a8078); font-weight: 700; padding: 13px 16px; border-bottom: 1px solid var(--line, #e8e0d6);
+}
+.users-table td { padding: 13px 16px; border-bottom: 1px solid var(--line, #e8e0d6); font-size: .88rem; color: var(--ink, #262220); vertical-align: middle; }
+.users-table tr:last-child td { border-bottom: none; }
+.users-table tr.is-you td { background: #fbf7ef; }
+
+.u-email { font-weight: 600; }
+.u-name { color: var(--ink-muted, #8a8078); font-size: .8rem; margin-top: 2px; }
+.u-you { display: inline-block; margin-left: 6px; font-size: .68rem; font-weight: 700; color: var(--rb-red, #b3261e); background: #fbeceb; border-radius: 100px; padding: 1px 7px; vertical-align: middle; }
+
+/* Pills */
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: .74rem; font-weight: 700; padding: 3px 9px; border-radius: 100px; }
+.pill.yes { background: #e9f5ec; color: #2f7a3d; }
+.pill.no { background: #fdf0e8; color: #9a5410; }
+.pill.admin { background: #efe9fb; color: #5b3ba8; }
+.pill.member { background: #f1efec; color: #8a8078; }
+.pill.painter { background: #fdf0e8; color: #9a3d10; }
+.link-select { width: 100%; font: inherit; padding: 10px; border: 1px solid #e8e0d6; border-radius: 8px; margin: 8px 0 14px; }
+.pill.disabled { background: #fbeceb; color: #7d1712; }
+.pill.active { background: #eef4ef; color: #4b6b52; }
+.prov { display: inline-block; font-size: .78rem; color: var(--ink, #262220); }
+.prov .dot { color: var(--ink-muted, #b8b0a6); margin: 0 5px; }
+
+/* Row actions menu */
+.row-actions { display: flex; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
+
+/* Modal */
+.us-modal { position: fixed; inset: 0; z-index: 999; background: rgba(30,24,20,.42); display: flex; align-items: center; justify-content: center; }
+.us-modal[hidden] { display: none; }
+.us-modal-card { background: #fff; border-radius: 12px; padding: 24px; max-width: 460px; width: calc(100% - 40px); box-shadow: 0 18px 52px rgba(0,0,0,.2); }
+.us-modal-card h3 { margin: 0 0 12px; font-size: 1.1rem; color: var(--ink, #262220); }
+.us-modal-card p { font-size: .88rem; color: var(--ink, #262220); line-height: 1.5; margin: 0 0 10px; }
+.us-modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.us-modal .cred-box { display: block; word-break: break-all; margin-top: 8px; }
+
+.allow-note { margin: 16px 4px 0; font-size: .78rem; color: var(--ink-muted, #8a8078); line-height: 1.5; }
+
+@media (max-width: 680px) {
+  .add-grid { grid-template-columns: 1fr; }
+  .hide-sm { display: none; }
+  .users-topbar { flex-direction: column; }
+}

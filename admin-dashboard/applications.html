@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Red Brush — Admin Dashboard — Applications</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="seo.css">
+<style>
+  .ap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+  .ap-dl { display: grid; grid-template-columns: 170px 1fr; margin: 0; font-size: .88rem; }
+  .ap-dl dt { color: var(--ink-muted, #8a8078); padding: 6px 0; }
+  .ap-dl dd { margin: 0; padding: 6px 0; word-break: break-word; }
+  .ap-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+  .ap-photos a { display: block; aspect-ratio: 4/3; border-radius: 8px; overflow: hidden; border: 1px solid var(--line, #e8e0d6); background: #f3efea; }
+  .ap-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ap-ref { border: 1px solid var(--line, #e8e0d6); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; font-size: .88rem; }
+  .ap-decide textarea { width: 100%; font: inherit; font-size: .9rem; padding: 10px; border: 1px solid var(--line, #e8e0d6); border-radius: 8px; min-height: 90px; }
+  .ap-flag { color: #9a5410; font-weight: 700; }
+  .pill.submitted { background: #e8f0fb; color: #1f4f8a; }
+  .pill.changes_requested { background: #fdf0e8; color: #9a5410; }
+  .pill.approved { background: #e9f5ec; color: #2f7a3d; }
+  .pill.rejected { background: #fbeceb; color: #7d1712; }
+  .pill.draft { background: #f1efec; color: #8a8078; }
+  .ap-count { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 10px; background: rgba(0,0,0,.08); font-size: .74rem; margin-left: 4px; }
+  @media (max-width: 760px) { .ap-grid { grid-template-columns: 1fr; } .ap-dl { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<script src="sidebar.js"></script>
+
+<header class="sticky-header">
+</header>
+
+<main class="sx-main">
+  <section id="view-list">
+    <div class="sx-topbar">
+      <div>
+        <h1>Painter applications</h1>
+        <p class="sx-sub">Applications from the painter portal (redbrushleads.com). Approving marks the painter <strong>vetted</strong> — their profile and city × service pages publish, they start receiving matched leads, and their first referral is credited free.</p>
+      </div>
+    </div>
+    <div class="sx-tabs" id="tabs"></div>
+    <div class="sx-card">
+      <table class="sx-table">
+        <thead><tr><th>Business</th><th class="hide-sm">Contact</th><th>Stage</th><th class="hide-sm">Submitted</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" class="sx-empty" hidden></div>
+    </div>
+  </section>
+
+  <section id="view-detail" hidden>
+    <div class="sx-topbar">
+      <button class="sx-link" id="btn-back">← All applications</button>
+      <div id="detail-stage"></div>
+    </div>
+    <div id="detail"></div>
+  </section>
+</main>
+
+<script type="module" src="applications.js"></script>
+</body>
+</html>

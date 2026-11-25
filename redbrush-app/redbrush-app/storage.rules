@@ -1,0 +1,63 @@
+rules_version = '2';
+
+// Red Brush Storage rules.
+// - articles/**   News hero images: public read, admin write.
+// - painters/{painterId}/documents/**  License + insurance documents from the
+//   painter portal. Private: only that painter and admins can read. Painters
+//   can ADD files (create-only — a stored document can never be silently
+//   overwritten after review); PDF or image, < 10 MB.
+// - painters/{painterId}/portfolio/**  Portfolio photos. Private by rule; the
+//   public profile uses tokenized download URLs copied in on approval.
+// Everything else is denied.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null
+        && (request.auth.token.get('admin', false) == true
+            || request.auth.token.get('role', '') == 'admin');
+    }
+    function isPainterOf(painterId) {
+      return request.auth != null
+        && request.auth.token.get('role', '') == 'painter'
+        && request.auth.token.get('painterId', '') == painterId;
+    }
+
+    match /articles/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin()
+                   && request.resource.size < 8 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+    }
+
+    match /painters/{painterId}/documents/{file} {
+      allow read: if isAdmin() || isPainterOf(painterId);
+      allow create: if (isAdmin() || isPainterOf(painterId))
+                   && request.resource.size < 10 * 1024 * 1024
+                   && (request.resource.contentType.matches('image/.*')
+                       || request.resource.contentType == 'application/pdf');
+      allow delete: if isAdmin();
+    }
+
+    match /painters/{painterId}/portfolio/{file} {
+      allow read: if isAdmin() || isPainterOf(painterId);
+      allow create: if (isAdmin() || isPainterOf(painterId))
+                   && request.resource.size < 10 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+      allow delete: if isAdmin() || isPainterOf(painterId);
+    }
+
+    // Post Generator: AI images (written by functions), final composed pins and
+    // style references (uploaded by admins from the dashboard). Admin-only.
+    match /postGenerator/{allPaths=**} {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin()
+                   && request.resource.size < 15 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+      allow delete: if isAdmin();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

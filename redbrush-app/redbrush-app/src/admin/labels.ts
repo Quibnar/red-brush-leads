@@ -1,0 +1,96 @@
+import type { Timestamp } from 'firebase/firestore';
+import {
+  PROJECT_TYPES,
+  TIMELINES,
+  BUDGETS,
+  type LeadInput,
+} from '@/shared/lead-schema';
+
+/** Human-readable labels for the coded funnel values. */
+export const PROJECT_TYPE_LABELS: Record<(typeof PROJECT_TYPES)[number], string> = {
+  interior: 'Interior Painting',
+  exterior: 'Exterior Painting',
+  'interior-exterior': 'Interior + Exterior',
+  cabinets: 'Cabinet Painting',
+  'deck-fence': 'Deck / Fence Staining',
+  commercial: 'Commercial',
+  other: 'Something Else',
+};
+
+export const TIMELINE_LABELS: Record<(typeof TIMELINES)[number], string> = {
+  asap: 'As soon as possible',
+  '2-4-weeks': 'In 2–4 weeks',
+  '1-3-months': 'In 1–3 months',
+  flexible: 'Flexible / just exploring',
+};
+
+export const BUDGET_LABELS: Record<(typeof BUDGETS)[number], string> = {
+  'under-1k': 'Under $1,000',
+  '1k-3k': '$1,000 – $3,000',
+  '3k-5k': '$3,000 – $5,000',
+  '5k-10k': '$5,000 – $10,000',
+  'over-10k': 'Over $10,000',
+  'not-sure': 'Not sure yet',
+};
+
+export function projectLabel(v: string): string {
+  return (PROJECT_TYPE_LABELS as Record<string, string>)[v] ?? v ?? '—';
+}
+export function timelineLabel(v?: string): string {
+  if (!v) return '—';
+  return (TIMELINE_LABELS as Record<string, string>)[v] ?? v;
+}
+export function budgetLabel(v?: string): string {
+  if (!v) return '—';
+  return (BUDGET_LABELS as Record<string, string>)[v] ?? v;
+}
+
+/** The sales pipeline. `new` is written by the Cloud Function on intake. */
+export const LEAD_STATUSES = ['new', 'contacted', 'quoted', 'won', 'lost'] as const;
+export type LeadStatus = (typeof LEAD_STATUSES)[number];
+
+export const STATUS_LABELS: Record<LeadStatus, string> = {
+  new: 'New',
+  contacted: 'Contacted',
+  quoted: 'Quoted',
+  won: 'Won',
+  lost: 'Lost',
+};
+
+/** Tailwind classes for each status pill (self-contained, no theme dependency). */
+export const STATUS_CLASSES: Record<LeadStatus, string> = {
+  new: 'bg-blue-100 text-blue-800 border-blue-200',
+  contacted: 'bg-amber-100 text-amber-800 border-amber-200',
+  quoted: 'bg-violet-100 text-violet-800 border-violet-200',
+  won: 'bg-green-100 text-green-800 border-green-200',
+  lost: 'bg-gray-100 text-gray-600 border-gray-200',
+};
+
+export interface LeadNote {
+  text: string;
+  at: string; // ISO
+  by: string; // admin email
+}
+
+/** A lead document as stored by the Cloud Function + edited by the dashboard. */
+export interface LeadDoc extends LeadInput {
+  id: string;
+  status: LeadStatus;
+  notes?: LeadNote[];
+  flags?: Record<string, boolean>;
+  createdAtISO?: string;
+  createdAt?: Timestamp;
+  updatedAtISO?: string;
+}
+
+/** Best-effort creation Date from either the ISO string or the Timestamp. */
+export function leadCreatedAt(lead: LeadDoc): Date | null {
+  if (lead.createdAtISO) {
+    const d = new Date(lead.createdAtISO);
+    if (!isNaN(d.getTime())) return d;
+  }
+  if (lead.createdAt && typeof lead.createdAt.toDate === 'function') {
+    return lead.createdAt.toDate();
+  }
+  return null;
+}

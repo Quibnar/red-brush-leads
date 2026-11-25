@@ -1,0 +1,177 @@
+/* analytics.css — Analytics page (Ads dashboard) */
+
+.an-main { padding: 24px var(--page-pad) 70px; }
+.an-section-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); font-weight: 700; margin: 6px 0 12px; }
+
+/* Metric tiles */
+.an-metrics { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 26px; }
+.an-metric { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.an-metric .num { font-size: 1.7rem; font-weight: 700; color: var(--ink); line-height: 1; }
+.an-metric .lbl { margin-top: 6px; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+
+/* Chart cards */
+.an-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.an-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px 20px; }
+.an-card.wide { grid-column: 1 / -1; }
+.an-card h3 { margin: 0 0 2px; font-size: 0.98rem; font-weight: 700; }
+.an-card .sub { font-size: 0.76rem; color: var(--ink-muted); margin: 0 0 16px; }
+.an-empty { color: var(--ink-muted); font-size: 0.85rem; padding: 24px 0; text-align: center; }
+
+/* Horizontal bars */
+.hbar-row { display: grid; grid-template-columns: 130px 1fr 42px; align-items: center; gap: 12px; margin-bottom: 10px; }
+.hbar-label { font-size: 0.82rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hbar-track { background: var(--cream); border-radius: 6px; height: 18px; overflow: hidden; }
+.hbar-fill { height: 100%; border-radius: 6px; min-width: 2px; background: var(--rb-red); transition: width 0.3s; }
+.hbar-val { font-size: 0.82rem; font-weight: 700; color: var(--ink); text-align: right; }
+
+/* Time-series columns */
+.ts-chart { display: flex; align-items: flex-end; gap: 3px; height: 180px; padding-top: 8px; }
+.ts-bar { flex: 1; background: var(--rb-red); border-radius: 4px 4px 0 0; min-height: 2px; opacity: 0.9; }
+.ts-bar.zero { background: var(--line); min-height: 2px; opacity: 1; }
+.ts-bar:hover { opacity: 1; }
+.ts-axis { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.7rem; color: var(--ink-muted); }
+
+/* GA placeholder */
+.ga-placeholder { display: flex; gap: 16px; align-items: flex-start; }
+.ga-placeholder .badge-soon { flex: 0 0 auto; background: var(--cream); border: 1px solid var(--line); color: var(--ink-muted); font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 5px 10px; border-radius: 999px; }
+.ga-placeholder p { margin: 0; font-size: 0.86rem; color: var(--ink-muted); line-height: 1.55; }
+
+@media (max-width: 900px) {
+  .an-metrics { grid-template-columns: repeat(2, 1fr); }
+  .an-grid { grid-template-columns: 1fr; }
+  .hbar-row { grid-template-columns: 110px 1fr 38px; }
+}
+
+/* ── Visit → lead funnel ─────────────────────────────────────────────────── */
+.fn-row { display: grid; grid-template-columns: 170px 1fr 92px; align-items: center; gap: 12px; margin-bottom: 12px; }
+.fn-label { font-size: 0.84rem; color: var(--ink); }
+.fn-track { background: var(--cream); border-radius: 6px; height: 22px; overflow: hidden; }
+.fn-fill { height: 100%; border-radius: 6px; min-width: 2px; transition: width 0.3s; }
+.fn-val { font-size: 0.84rem; font-weight: 700; color: var(--ink); text-align: right; }
+.fn-pct { color: var(--ink-muted); font-weight: 600; font-size: 0.76rem; }
+.fn-note { font-size: 0.78rem; color: var(--ink-muted); line-height: 1.5; margin: 14px 0 0; }
+
+/* ── Recent journeys list ────────────────────────────────────────────────── */
+#recent-journeys { display: flex; flex-direction: column; }
+.rj-item { border-bottom: 1px solid var(--line); }
+.rj-item:last-child { border-bottom: none; }
+.rj-head { display: grid; grid-template-columns: 18px minmax(140px, 1.4fr) minmax(90px, 1fr) 54px 130px 92px; align-items: center; gap: 10px; padding: 10px 4px; cursor: pointer; font-size: 0.82rem; }
+.rj-head:hover { background: var(--cream); }
+.rj-arrow { color: var(--ink-muted); }
+.rj-src { font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rj-ad { background: #efe6fb; color: #7a3fce; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 6px; border-radius: 999px; }
+.rj-land, .rj-when { color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rj-pages { color: var(--ink-muted); text-align: right; }
+.rj-status { justify-self: start; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); background: var(--cream); border: 1px solid var(--line); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.rj-status.conv { color: #2f7a3d; background: #e9f5ec; border-color: #bfe3c8; }
+.rj-body:not(:empty) { padding: 4px 4px 14px 28px; }
+
+/* ── Shared journey timeline ─────────────────────────────────────────────── */
+.jr-timeline { list-style: none; margin: 0; padding: 0; }
+.jr-row { display: flex; gap: 10px; padding: 0 0 10px; }
+.jr-row:last-child { padding-bottom: 0; }
+.jr-dot { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; margin-top: 4px; background: #b9b1a8; }
+.jr-dot.jr-nav { background: #2f6fd6; }
+.jr-dot.jr-form { background: #7a3fce; }
+.jr-dot.jr-good { background: #2f7a3d; }
+.jr-dot.jr-friction { background: #b3261e; }
+.jr-cell { min-width: 0; }
+.jr-text { font-size: 0.84rem; color: var(--ink); }
+.jr-meta { font-size: 0.72rem; color: var(--ink-muted); }
+
+@media (max-width: 900px) {
+  .fn-row { grid-template-columns: 120px 1fr 76px; }
+  .rj-head { grid-template-columns: 16px 1.4fr 54px 92px; }
+  .rj-land, .rj-when { display: none; }
+}
+
+/* ── Page-level date filter ──────────────────────────────────────────────────
+   One row, above everything it scopes (never inside a chart card). */
+.an-filters { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 22px; }
+.an-filter-lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); font-weight: 700; }
+.an-filter-note { font-size: 0.76rem; color: var(--ink-muted); }
+
+/* ── Segmented control (range, view, granularity) ──────────────────────────── */
+.an-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
+.an-seg[hidden] { display: none; }
+.an-seg .sg-btn { font: inherit; font-size: 0.78rem; font-weight: 600; color: var(--ink-muted); background: none; border: none; border-right: 1px solid var(--line); padding: 7px 13px; cursor: pointer; transition: background .15s, color .15s; white-space: nowrap; }
+.an-seg .sg-btn:last-child { border-right: none; }
+.an-seg .sg-btn:hover { background: #f7f4ef; color: var(--ink); }
+.an-seg .sg-btn.active { background: var(--rb-red); color: #fff; }
+.an-seg .sg-btn:focus-visible { outline: 2px solid var(--rb-red); outline-offset: -2px; }
+
+/* ── Card header with tools on the right ───────────────────────────────────── */
+.an-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.an-card-head .sub { margin-bottom: 0; }
+.an-card-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ── Demand-over-time card ─────────────────────────────────────────────────── */
+.tl-legend { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 6px; }
+.tl-key { display: inline-flex; align-items: center; gap: 7px; }
+.tl-swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.tl-legend-ramp { gap: 6px; }
+.tl-ramp-step { width: 20px; height: 11px; display: inline-block; border: 1px solid rgba(0,0,0,.05); }
+.tl-ramp-step:first-of-type { border-radius: 3px 0 0 3px; }
+.tl-ramp-step:last-of-type { border-radius: 0 3px 3px 0; }
+.tl-legend-ramp span { margin: 0 4px; }
+
+.tl-plot { position: relative; }
+.tl-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tl-cell { transition: none; }
+
+.tl-tip { position: absolute; top: 4px; pointer-events: none; z-index: 5; background: var(--ink); color: #fff; border-radius: 8px; padding: 8px 11px; font-size: 0.78rem; line-height: 1.45; box-shadow: 0 6px 20px rgba(0,0,0,.18); white-space: nowrap; }
+.tl-tip[hidden] { display: none; }
+.tl-tip-when { color: #d9d4cf; font-size: 0.72rem; margin-bottom: 4px; }
+.tl-tip-row { display: flex; align-items: center; gap: 7px; }
+.tl-tip-row b { font-size: 0.92rem; font-weight: 700; }
+.tl-tip-row span:last-child { color: #d9d4cf; }
+.tl-line { width: 12px; height: 2px; border-radius: 2px; display: inline-block; }
+
+.tl-table { margin-top: 14px; }
+.tl-table summary { font-size: 0.76rem; color: var(--ink-muted); cursor: pointer; font-weight: 600; }
+.tl-table summary:hover { color: var(--ink); }
+.tl-table table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.tl-table th, .tl-table td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+.tl-table th { color: var(--ink-muted); font-weight: 700; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.tl-table td:not(:first-child), .tl-table th:not(:first-child) { text-align: right; }
+.tl-table tbody { display: block; max-height: 260px; overflow-y: auto; }
+.tl-table thead, .tl-table tbody tr { display: table; width: 100%; table-layout: fixed; }
+
+@media (max-width: 900px) {
+  .an-card-head { flex-direction: column; }
+  .an-card-tools { width: 100%; }
+}
+
+/* Second filter in the row, and the labelling-health banner under it. */
+.an-filter-gap { margin-left: 10px; }
+.an-banner { background: #fdf3e7; border: 1px solid #f0d9b8; border-left: 4px solid #d98a1f; border-radius: 8px; padding: 10px 14px; margin: -8px 0 22px; font-size: 0.82rem; color: var(--ink); line-height: 1.5; }
+.an-banner[hidden] { display: none; }
+.an-banner code { background: #fff; border: 1px solid #f0d9b8; border-radius: 4px; padding: 1px 5px; font-size: 0.78rem; }
+
+/* Filter-row readout + scope line; dim-in-place while counts refresh. */
+.an-filters { margin-bottom: 6px; }
+.an-filter-scope { font-size: 0.74rem; color: var(--ink-muted); margin: 0 0 20px; }
+#bot-readout { font-weight: 600; color: var(--ink); }
+.is-refreshing { opacity: 0.55; transition: opacity .15s; }
+
+/* "Show all" toggle under ranked bar lists. */
+.an-more { font: inherit; font-size: 0.76rem; font-weight: 600; color: var(--rb-red); background: none; border: none; padding: 4px 0; margin-top: 4px; cursor: pointer; }
+.an-more:hover { text-decoration: underline; }
+
+/* Four chart views don't fit one row on a phone: lay the view switch out 2 × 2. */
+@media (max-width: 600px) {
+  .an-card-tools { max-width: 100%; }
+  #tl-view { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  #tl-view .sg-btn { border-bottom: 1px solid var(--line); text-align: center; }
+  #tl-view .sg-btn:nth-child(2n) { border-right: none; }
+  #tl-view .sg-btn:nth-last-child(-n+2) { border-bottom: none; }
+}
+
+/* Range averages above the Visits & leads chart. */
+.tl-avgs { display: flex; align-items: baseline; gap: 10px 22px; flex-wrap: wrap; margin: 0 0 10px; }
+.tl-avg { display: inline-flex; align-items: baseline; gap: 7px; font-size: 0.8rem; color: var(--ink-muted); }
+.tl-avg .tl-swatch { align-self: center; }
+.tl-avg b { font-size: 1.25rem; font-weight: 700; color: var(--ink-strong, var(--ink)); font-variant-numeric: tabular-nums; }
+.tl-avg-note { flex-basis: 100%; font-size: 0.74rem; color: var(--ink-muted); }
+.tl-dash { width: 16px; height: 0; border-top: 1.5px dashed #8a8078; display: inline-block; }
+.tl-avg-row td { font-weight: 700; color: var(--ink-strong, var(--ink)); background: #fafafa; }

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red Brush — Admin Dashboard — Ads</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="auth-gate.js"></script>
+<link rel="stylesheet" href="ads.css">
+</head>
+<body>
+<script src="sidebar.js"></script>
+
+<header class="sticky-header">
+</header>
+
+<main class="ads-main">
+  <div class="ads-editor">
+
+    <div class="editor-stage-col">
+      <div class="size-picker" id="size-picker"></div>
+
+      <div class="stage-wrap">
+        <div class="stage" id="ad-stage">
+          <div class="stage-bg" id="stage-bg"></div>
+        </div>
+      </div>
+
+      <div class="stage-actions">
+        <input type="text" id="design-name-input" class="text-input design-name-input" placeholder="Design name (optional)">
+        <button type="button" id="btn-save-design" class="btn btn-secondary">Save Design</button>
+        <button type="button" id="btn-download" class="btn btn-primary">Download Ad Set</button>
+      </div>
+    </div>
+
+    <div class="editor-panel">
+      <section class="panel-block">
+        <h3>Background</h3>
+        <div class="zoom-row">
+          <label class="field-label" style="margin:0;">Scale <span style="text-transform:none;letter-spacing:0;">(this group)</span></label>
+          <input type="range" id="zoom-input" min="100" max="250" value="100">
+        </div>
+        <div class="ad-thumb-gallery" id="ad-thumb-gallery"></div>
+      </section>
+
+      <section class="panel-block">
+        <h3>Brand</h3>
+        <label class="logo-check-row">
+          <input type="checkbox" id="brand-logo-checkbox">
+          <span>Brand Logo</span>
+        </label>
+        <label class="logo-check-row">
+          <input type="checkbox" id="icon-logo-checkbox">
+          <span>Icon Logo</span>
+        </label>
+      </section>
+
+      <section class="panel-block">
+        <h3>Messaging</h3>
+        <label class="field-label" for="hook-input">Hook <span style="text-transform:none;letter-spacing:0;">(Enter = new line)</span></label>
+        <textarea id="hook-input" class="text-input" rows="2" placeholder="e.g. Ready For A Fresh Coat?" maxlength="140"></textarea>
+        <label class="field-label" for="tag-input">Tag <span style="text-transform:none;letter-spacing:0;">(Enter = new line)</span></label>
+        <textarea id="tag-input" class="text-input" rows="2" placeholder="e.g. Free Estimates This Week" maxlength="140"></textarea>
+        <label class="field-label" for="details-input">Action <span style="text-transform:none;letter-spacing:0;">(Enter = new line)</span></label>
+        <textarea id="details-input" class="text-input" rows="2" placeholder="e.g. Licensed &amp; Insured · Serving Sacramento" maxlength="180"></textarea>
+      </section>
+
+      <section class="panel-block" id="text-style-block" hidden>
+        <h3>Text style <span class="editing-label" id="editing-label"></span></h3>
+        <label class="field-label">Font</label>
+        <select id="font-select" class="select-input"></select>
+        <div class="style-row">
+          <label class="field-label" style="margin:0;">Color</label>
+          <input type="color" id="color-input" value="#ffffff">
+        </div>
+        <div class="style-row toggle-row">
+          <button type="button" class="style-toggle" id="toggle-bold" title="Bold"><b>B</b></button>
+          <button type="button" class="style-toggle" id="toggle-italic" title="Italic"><i>I</i></button>
+          <button type="button" class="style-toggle" id="toggle-underline" title="Underline"><u>U</u></button>
+        </div>
+        <label class="field-label">Alignment</label>
+        <div class="style-row toggle-row">
+          <button type="button" class="style-toggle" id="align-left" title="Align left"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="4" x2="14" y2="4"/><line x1="2" y1="8" x2="10" y2="8"/><line x1="2" y1="12" x2="12" y2="12"/></svg></button>
+          <button type="button" class="style-toggle" id="align-center" title="Align center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="4" x2="14" y2="4"/><line x1="4" y1="8" x2="12" y2="8"/><line x1="3" y1="12" x2="13" y2="12"/></svg></button>
+          <button type="button" class="style-toggle" id="align-right" title="Align right"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="4" x2="14" y2="4"/><line x1="6" y1="8" x2="14" y2="8"/><line x1="4" y1="12" x2="14" y2="12"/></svg></button>
+        </div>
+        <label class="field-label" for="font-size-input">Size (this resolution)</label>
+        <div class="style-row">
+          <input type="range" id="font-size-input" min="20" max="800" value="110">
+        </div>
+
+        <label class="field-label">Background fill</label>
+        <label class="logo-check-row" style="padding:2px 0;">
+          <input type="checkbox" id="bg-fill-checkbox">
+          <span>Enable background</span>
+        </label>
+        <div class="style-row">
+          <label class="field-label" style="margin:0;">Color</label>
+          <input type="color" id="bg-color-input" value="#1a0a0a">
+        </div>
+        <label class="field-label" for="bg-opacity-input">Opacity</label>
+        <div class="style-row"><input type="range" id="bg-opacity-input" min="0" max="100" value="60"></div>
+        <label class="field-label" for="bg-radius-input">Corner radius</label>
+        <div class="style-row"><input type="range" id="bg-radius-input" min="0" max="200" value="40"></div>
+        <label class="field-label" for="bg-pad-input">Padding</label>
+        <div class="style-row"><input type="range" id="bg-pad-input" min="0" max="150" value="30"></div>
+      </section>
+    </div>
+
+  </div>
+
+  <section class="drafts-block">
+    <h3>Drafts</h3>
+    <div class="drafts-list" id="drafts-list"></div>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="ads.js"></script>
+<script type="module" src="store.js"></script>
+<script>initAdsEditor();</script>
+
+</body>
+</html>

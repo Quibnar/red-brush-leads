@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Red Brush — Admin Dashboard — Alerts &amp; Phone</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="leads.css">
+<style>
+  .alerts-main { padding: 24px; display: grid; gap: 24px; max-width: 760px; }
+  .alerts-main h1 { margin: 0 0 4px; font-size: 1.5rem; }
+  .alerts-main .settings-card { max-width: none; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .card-head h2 { margin: 0 0 4px; font-size: 1.1rem; }
+  .badge { display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; margin-left: 6px; }
+  .badge.ok { background: #e6f4ea; color: #1e6b34; }
+  .badge.warn { background: #fff4d6; color: #8a5a00; }
+  .invite { display: flex; gap: 8px; flex-wrap: wrap; }
+  .invite code { flex: 1; min-width: 220px; background: var(--cream); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .setup-steps { margin: 8px 0 0 18px; padding: 0; font-size: 0.9rem; line-height: 1.6; }
+  .err { color: #b3261e; font-size: 0.85rem; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .row label { font-size: 0.85rem; }
+  .row select, .fld-input { display: block; margin-top: 4px; padding: 8px 10px; font: inherit; font-size: 0.9rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .fld-input { width: 100%; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<script src="sidebar.js"></script>
+<header class="sticky-header"></header>
+
+<main class="alerts-main">
+  <div>
+    <h1>Alerts &amp; Phone</h1>
+    <p class="lead-sub">Telegram lead alerts for the team, and where the phone line forwards estimate calls.</p>
+  </div>
+
+  <section class="settings-card" id="tg-card"><div class="lead-empty">Loading Telegram status…</div></section>
+  <section class="settings-card" id="phone-card"><div class="lead-empty">Loading phone settings…</div></section>
+</main>
+
+<script type="module" src="alerts.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Red Brush — Admin Dashboard — Analytics</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="analytics.css">
+</head>
+<body>
+<script src="sidebar.js"></script>
+
+<header class="sticky-header">
+</header>
+
+<main class="an-main">
+  <div class="an-filters">
+    <span class="an-filter-lbl">Date range</span>
+    <div class="an-seg" id="page-range"></div>
+    <span class="an-filter-lbl an-filter-gap">Show</span>
+    <div class="an-seg" id="page-bots"></div>
+    <span class="an-filter-note" id="bot-readout"></span>
+  </div>
+  <p class="an-filter-scope">Date range scopes the whole page. Traffic applies to visitor data only &mdash; a lead is always a person.</p>
+  <div class="an-banner" id="classify-banner" hidden></div>
+
+  <div class="an-section-title">Leads — first-party (live from your database)</div>
+  <div class="an-metrics" id="an-metrics"></div>
+
+  <div class="an-grid">
+    <div class="an-card wide">
+      <div class="an-card-head">
+        <div>
+          <h3>Demand over time</h3>
+          <p class="sub" id="tl-sub">Visits and new leads per day</p>
+        </div>
+        <div class="an-card-tools">
+          <div class="an-seg" id="tl-view"></div>
+          <div class="an-seg" id="tl-grain"></div>
+        </div>
+      </div>
+      <div id="chart-timeseries"><div class="an-empty">Loading…</div></div>
+    </div>
+
+    <div class="an-card">
+      <h3>By project type</h3>
+      <p class="sub">Which services homeowners are requesting</p>
+      <div id="chart-type"><div class="an-empty">Loading…</div></div>
+    </div>
+
+    <div class="an-card">
+      <h3>Pipeline by status</h3>
+      <p class="sub">Where leads stand right now</p>
+      <div id="chart-status"><div class="an-empty">Loading…</div></div>
+    </div>
+
+    <div class="an-card">
+      <h3>Top regions</h3>
+      <p class="sub">Lead volume by ZIP code</p>
+      <div id="chart-region"><div class="an-empty">Loading…</div></div>
+    </div>
+
+  </div>
+
+  <div class="an-section-title">Traffic &amp; visitor journeys — first-party (live from your database)</div>
+  <div class="an-metrics" id="sess-metrics"></div>
+
+  <div class="an-grid">
+    <div class="an-card wide">
+      <h3>Visit → lead funnel</h3>
+      <p class="sub">Where visitors drop off on the way to becoming a lead</p>
+      <div id="chart-funnel"><div class="an-empty">Loading…</div></div>
+    </div>
+    <div class="an-card">
+      <h3>Traffic sources</h3>
+      <p class="sub">How visitors arrive at the site</p>
+      <div id="chart-sources"><div class="an-empty">Loading…</div></div>
+    </div>
+    <div class="an-card">
+      <h3>Top landing pages</h3>
+      <p class="sub">First page of each visit</p>
+      <div id="chart-landing"><div class="an-empty">Loading…</div></div>
+    </div>
+    <div class="an-card wide">
+      <h3>Human vs. machine</h3>
+      <p class="sub">Every visit by visitor class — humans, agents, crawlers</p>
+      <div id="chart-visitorclass"><div class="an-empty">Loading…</div></div>
+    </div>
+    <div class="an-card wide">
+      <h3>Recent journeys</h3>
+      <p class="sub">Each visit, newest first — click one to expand its full story</p>
+      <div id="recent-journeys"><div class="an-empty">Loading…</div></div>
+    </div>
+  </div>
+</main>
+
+<script type="module" src="analytics.js"></script>
+
+</body>
+</html>

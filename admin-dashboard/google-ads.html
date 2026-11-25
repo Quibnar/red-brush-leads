@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Red Brush — Admin Dashboard — Google Ads</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="seo.css">
+</head>
+<body>
+<script src="sidebar.js"></script>
+
+<main class="sx-main">
+  <div class="sx-topbar">
+    <div>
+      <h1>Google Ads</h1>
+      <p class="sx-sub">Campaign performance and the search-terms report, last 30 days. Updated each morning at 7:10 PT — <span id="gx-updated" class="sx-muted">loading…</span>. Ask <a class="sx-link" href="terminal.html" style="padding:0">Terminal</a> to interpret it.</p>
+    </div>
+    <button type="button" class="sx-btn small" id="gx-reload">Reload</button>
+  </div>
+
+  <div id="gx-error" class="sx-err" hidden></div>
+  <div id="gx-notice" class="sx-ok" hidden></div>
+
+  <section class="sx-panel">
+    <h2>Campaigns <span class="sx-muted">· last 30 days</span></h2>
+    <div id="gx-campaigns"><div class="sx-loading">Loading…</div></div>
+  </section>
+
+  <section class="sx-panel">
+    <h2>Search terms <span class="sx-muted">· what people actually searched</span></h2>
+    <div id="gx-terms"><div class="sx-loading">Loading…</div></div>
+  </section>
+</main>
+
+<script type="module" src="google-ads.js"></script>
+</body>
+</html>
