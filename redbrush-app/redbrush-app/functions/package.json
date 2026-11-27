@@ -1,5 +1,6 @@
 {
   "name": "redbrush-functions",
+  "version": "1.0.0",
   "description": "Red Brush lead-intake API and backend",
   "private": true,
   "engines": { "node": "22" },
