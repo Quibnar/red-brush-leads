@@ -16,6 +16,22 @@ file; commit; tag `vX.Y.Z`; push with `--tags`; then deploy that tag.
 
 ## [Unreleased]
 
+### Security
+- Rate limits no longer trust the client-supplied first `X-Forwarded-For`
+  entry. The visitor IP comes from Firebase Hosting's `Fastly-Client-IP`,
+  backed by a limit on the connecting edge address that a caller can't forge
+  (review H1).
+- `/api/sms-optin`: hourly limits per visitor and per edge, a project-wide
+  ceiling of 25 valid opt-ins a day (`OPTIN_DAILY_MAX`), and at most one
+  confirmation text per number per 30 days. The immediate confirmation text
+  described on /legal/sms-alerts is unchanged.
+- `/api/leads`: added an edge backstop of 30 requests per 10 minutes
+  (`EDGE_RATE_MAX`).
+
+### Added
+- `/api/health` reports `ipSource` (`fastly` behind Hosting, `edge` on a
+  direct hit), so the rate-limit assumption can be checked after a deploy.
+
 ## [1.0.0] — 2026-11-27
 
 First versioned release. It matches the production deployment reviewed on

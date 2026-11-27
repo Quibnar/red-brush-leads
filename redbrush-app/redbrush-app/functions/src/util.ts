@@ -23,12 +23,40 @@ export function smsSafe(input: unknown, max = 40): string {
   return s.length > max ? s.slice(0, max - 1) + '…' : s;
 }
 
-/** Extract the client IP from behind Firebase Hosting / the load balancer. */
+const headerValue = (v: unknown): string =>
+  (Array.isArray(v) ? String(v[0] ?? '') : typeof v === 'string' ? v : '').trim();
+
+export interface ClientAddress {
+  /** Best estimate of the visitor's IP. Use for per-visitor rate limits. */
+  ip: string;
+  /** The address that actually connected to Cloud Run (cannot be forged).
+   *  Behind Firebase Hosting this is a shared CDN edge; on a direct hit to the
+   *  function URL it is the caller itself. Use for a coarse backstop limit. */
+  edge: string;
+}
+
+/**
+ * Where a request came from, without trusting anything the client can forge
+ * (review finding H1).
+ *
+ *  - X-Forwarded-For: the FIRST entry is whatever the client sent, so it is
+ *    never used. Cloud Run appends the connecting peer as the LAST entry; that
+ *    one is real (the CDN edge behind Firebase Hosting, else the caller).
+ *  - Fastly-Client-IP: Firebase Hosting serves through Fastly, which sets this
+ *    to the visitor's address. A caller that skips Hosting and hits the
+ *    function URL directly can send its own value, which is why `edge` exists
+ *    as a second, unforgeable limit.
+ */
+export function clientAddress(headers: Record<string, unknown>, fallback?: string): ClientAddress {
+  const hops = headerValue(headers['x-forwarded-for']).split(',').map((h) => h.trim()).filter(Boolean);
+  const edge = hops[hops.length - 1] || (fallback ?? '').trim() || 'unknown';
+  const fastly = headerValue(headers['fastly-client-ip']);
+  return { ip: fastly || edge, edge };
+}
+
+/** Visitor IP for rate limiting (see clientAddress). */
 export function clientIp(headers: Record<string, unknown>, fallback?: string): string {
-  const xff = headers['x-forwarded-for'];
-  const raw = Array.isArray(xff) ? xff[0] : typeof xff === 'string' ? xff : '';
-  const first = raw.split(',')[0]?.trim();
-  return first || fallback || 'unknown';
+  return clientAddress(headers, fallback).ip;
 }
 
 /** Hash an IP so it can be used as a doc id without storing raw PII. */

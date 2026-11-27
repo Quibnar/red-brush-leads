@@ -7,13 +7,14 @@ import express, { type NextFunction, type Request, type Response } from 'express
 
 import { leadSchema, zodErrorToFields, type LeadInput } from './lead-schema';
 import { allowRequest } from './ratelimit';
-import { clientIp, hashIp, escapeHtml } from './util';
+import { clientAddress, hashIp, escapeHtml } from './util';
 import { eventsBatchSchema, writeJourneyBatch } from './events';
 import { outOfAreaReason, classifyVisitor } from './bots';
 import { newsApp } from './news';
 import { phoneApp, phoneSecrets } from './phone';
 import { pagesApp } from './pages';
 import { dispatchLead, loadSettings, sendSms, toE164, twilioAuthToken } from './lead-pipeline';
+import { SMS_OPTIN_CONSENT_TEXT, SMS_OPTIN_CONFIRMATION, OPTIN_CONFIRM_WINDOW_MS } from './sms-optin';
 import { telegramBotToken, telegramWebhook } from './telegram';
 import { metaLeadsApp, metaSecrets } from './meta-leads';
 
@@ -28,6 +29,17 @@ const RATE_WINDOW_MS = parseInt(process.env.RATE_WINDOW_MS || '600000', 10); // 
 // per-IP budget on a separate counter bucket (see allowRequest `bucket`).
 const EVENTS_RATE_MAX = parseInt(process.env.EVENTS_RATE_MAX || '120', 10);
 const EVENTS_RATE_WINDOW_MS = parseInt(process.env.EVENTS_RATE_WINDOW_MS || '600000', 10); // 10 min
+// Backstop keyed on the address that actually connected to Cloud Run (review
+// H1). Behind Firebase Hosting that is a shared CDN edge, so the ceiling is far
+// above real traffic; on a direct hit to the function URL it is the caller, so
+// a forged Fastly-Client-IP can't buy unlimited requests.
+const EDGE_RATE_MAX = parseInt(process.env.EDGE_RATE_MAX || '30', 10);
+// SMS opt-in: per visitor, per edge, and a project-wide daily ceiling.
+const OPTIN_RATE_MAX = 5;
+const OPTIN_EDGE_MAX = 20;
+const OPTIN_DAILY_MAX = parseInt(process.env.OPTIN_DAILY_MAX || '25', 10);
+const HOUR_MS = 3600000;
+const DAY_MS = 24 * HOUR_MS;
 // App Check (reCAPTCHA Enterprise via Firebase App Check) protects lead
 // submissions: the website attaches a short-lived token in X-Firebase-AppCheck.
 // While APPCHECK_ENFORCE is not 'true' this runs in MONITOR mode — every lead
@@ -68,10 +80,14 @@ const jsonSmall = express.json({ limit: '16kb' });
 const jsonLarge = express.json({ limit: '64kb' });
 app.use((req, res, next) => (req.path === '/api/events' ? jsonLarge : jsonSmall)(req, res, next));
 
-app.get('/api/health', async (_req, res) => {
+app.get('/api/health', async (req, res) => {
   try {
     await db.doc('settings/notifications').get(); // Firestore reachability
-    res.json({ status: 'ok', timestamp: new Date().toISOString() });
+    // ipSource: 'fastly' when Firebase Hosting supplied the visitor IP header
+    // (expected for redbrushpainting.com/api/health); 'edge' on a direct hit.
+    // Rate limiting assumes 'fastly' behind Hosting (review H1).
+    const ipSource = req.header('fastly-client-ip') ? 'fastly' : 'edge';
+    res.json({ status: 'ok', timestamp: new Date().toISOString(), ipSource });
   } catch (err) {
     console.error('health.error', err);
     res.status(503).json({ status: 'unhealthy' });
@@ -92,9 +108,11 @@ app.post('/api/leads', async (req: Request, res: Response) => {
     return res.status(200).json({ ok: true });
   }
 
-  // 3. Rate limit per IP.
-  const ip = clientIp(req.headers as Record<string, unknown>, req.ip);
-  if (!(await allowRequest(db, ip, { max: RATE_MAX, windowMs: RATE_WINDOW_MS }))) {
+  // 3. Rate limit per visitor IP, plus the unforgeable connecting-edge backstop.
+  const { ip, edge } = clientAddress(req.headers as Record<string, unknown>, req.ip);
+  if (!(await allowRequest(db, ip, { max: RATE_MAX, windowMs: RATE_WINDOW_MS }))
+    || !(await allowRequest(db, edge, { max: EDGE_RATE_MAX, windowMs: RATE_WINDOW_MS, bucket: 'edge-leads' }))) {
+    console.warn('lead.rate-limited', { ipHash: hashIp(ip), edgeHash: hashIp(edge) });
     return res.status(429).json({ error: 'rate-limited' });
   }
 
@@ -179,7 +197,7 @@ app.post('/api/events', async (req: Request, res: Response) => {
   const geoOutOfArea = outOfAreaReason(geo) !== null;
 
   // Chatty stream → its own rate-limit bucket so it can't starve /api/leads.
-  const ip = clientIp(req.headers as Record<string, unknown>, req.ip);
+  const { ip } = clientAddress(req.headers as Record<string, unknown>, req.ip);
   if (!(await allowRequest(db, ip, {
     max: EVENTS_RATE_MAX, windowMs: EVENTS_RATE_WINDOW_MS, bucket: 'events',
   }))) {
@@ -207,22 +225,22 @@ app.post('/api/events', async (req: Request, res: Response) => {
 
 // ── Staff SMS alert opt-in (public web form on /legal/sms-alerts) ────────────
 // A2P 10DLC evidence: a live, working web opt-in. Submissions are stored as
-// 'pending' with the exact consent text; an admin confirms the person is a
-// team member and adds the number to settings/notifications.smsTo.
-const SMS_OPTIN_CONSENT_TEXT =
-  'By checking this box and submitting, I agree to receive recurring automated text message alerts from Red Brush ' +
-  'about new quote requests at the mobile number provided. Msg frequency varies. Msg & data rates may apply. ' +
-  'Reply HELP for help, STOP to opt out. Consent is not a condition of any purchase or employment.';
-const SMS_OPTIN_CONFIRMATION =
-  "Red Brush staff alerts: You're subscribed to new quote request alerts. Msg frequency varies. " +
-  'Msg & data rates may apply. Reply HELP for help, STOP to opt out.';
-
+// 'pending' with the exact consent text, the number gets the confirmation text
+// right away (as the page and the registered campaign describe), and an admin
+// confirms the person is a team member before adding the number to
+// settings/notifications.smsTo.
+//
+// Abuse limits (review H1), so the form can't be used to text arbitrary
+// numbers at Red Brush's cost: US numbers only; per visitor and per connecting
+// edge per hour; a project-wide daily ceiling on valid submissions; and at most
+// one confirmation text per number per 30 days.
 app.post('/api/sms-optin', async (req: Request, res: Response) => {
   const body = (req.body ?? {}) as Record<string, unknown>;
   if (typeof body.rb_hp === 'string' && body.rb_hp.trim() !== '') return res.status(200).json({ ok: true });
 
-  const ip = clientIp(req.headers as Record<string, unknown>, req.ip);
-  if (!(await allowRequest(db, ip, { max: 5, windowMs: 3600000, bucket: 'smsoptin' }))) {
+  const { ip, edge } = clientAddress(req.headers as Record<string, unknown>, req.ip);
+  if (!(await allowRequest(db, ip, { max: OPTIN_RATE_MAX, windowMs: HOUR_MS, bucket: 'smsoptin' }))
+    || !(await allowRequest(db, edge, { max: OPTIN_EDGE_MAX, windowMs: HOUR_MS, bucket: 'smsoptin-edge' }))) {
     return res.status(429).json({ error: 'rate-limited' });
   }
 
@@ -233,6 +251,12 @@ app.post('/api/sms-optin', async (req: Request, res: Response) => {
   if (!/^\+1\d{10}$/.test(phone)) fields.phone = 'Please enter a valid US mobile number.';
   if (body.consent !== true) fields.consent = 'Please check the box to agree to receive alert texts.';
   if (Object.keys(fields).length) return res.status(400).json({ error: 'validation', fields });
+
+  // Project-wide ceiling, counted only for valid submissions.
+  if (!(await allowRequest(db, 'all', { max: OPTIN_DAILY_MAX, windowMs: DAY_MS, bucket: 'smsoptin-daily' }))) {
+    console.warn('smsoptin.daily-cap');
+    return res.status(429).json({ error: 'rate-limited' });
+  }
 
   const ref = db.collection('smsOptIns').doc();
   const createdAtISO = new Date().toISOString();
@@ -248,9 +272,17 @@ app.post('/api/sms-optin', async (req: Request, res: Response) => {
     return res.status(500).json({ error: 'internal' });
   }
 
-  // Confirmation text (consented above) + admin notification. Best-effort.
-  const sms = await sendSms(phone, SMS_OPTIN_CONFIRMATION);
-  if (!sms.ok) console.warn('smsoptin.confirm.failed', sms.error);
+  // Confirmation text (consented above): once per number per 30 days, so
+  // repeated submissions of someone else's number can't spam them.
+  let sms: { ok: boolean; sid?: string; error?: string } = { ok: false, error: 'skipped-recent-confirmation' };
+  if (await allowRequest(db, phone, { max: 1, windowMs: OPTIN_CONFIRM_WINDOW_MS, bucket: 'smsoptin-number' })) {
+    sms = await sendSms(phone, SMS_OPTIN_CONFIRMATION);
+    if (!sms.ok) console.warn('smsoptin.confirm.failed', sms.error);
+  } else {
+    console.info('smsoptin.confirm.skipped', { last4: phone.slice(-4), reason: 'recent-confirmation' });
+  }
+
+  // Tell the team (best-effort).
   try {
     const settings = await loadSettings();
     const last4 = phone.slice(-4);
@@ -264,7 +296,7 @@ app.post('/api/sms-optin', async (req: Request, res: Response) => {
       kind: 'sms-optin-notification',
       optInId: ref.id,
     });
-    await ref.update({ confirmation: sms.ok ? { sid: sms.sid } : { error: sms.error } });
+    await ref.update({ confirmation: sms.ok ? { sid: sms.sid ?? null } : { error: sms.error ?? 'unknown' } });
   } catch (err) {
     console.error('smsoptin.notify.error', err);
   }
