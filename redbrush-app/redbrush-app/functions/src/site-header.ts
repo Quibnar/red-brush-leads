@@ -98,7 +98,7 @@ export function siteHeader(activePath: string | null, logoAlt = 'Red Brush'): st
 
   return `<header class="rb-hdr">
   <div class="rb-hdr__bar">
-    <a class="rb-hdr__logo" href="/"><img src="/assets/red-brush-logo.png" alt="${escAttr(logoAlt)}"></a>
+    <a class="rb-hdr__logo" href="/"><img src="/assets/red-brush-logo-2026.png" alt="${escAttr(logoAlt)}"></a>
     <nav class="rb-hdr__nav" aria-label="Main">${links}${cta}</nav>
     <details class="rb-hdr__menu">
       <summary aria-label="Toggle menu"><span class="rb-hdr__open">&#9776;</span><span class="rb-hdr__close">&#10005;</span></summary>

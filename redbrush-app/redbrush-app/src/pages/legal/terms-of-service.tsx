@@ -154,9 +154,9 @@ export default function TermsOfServicePage() {
         <meta property="og:description" content="Red Brush Terms of Service — the rules and conditions governing use of our platform." />
         <meta property="og:url" content="https://redbrushpainting.com/legal/terms-of-service" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://redbrushpainting.com/assets/Red%20Brush%20Original-1.png" />
+        <meta property="og:image" content="https://redbrushpainting.com/assets/red-brush-share-2026.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://redbrushpainting.com/assets/Red%20Brush%20Original-1.png" />
+        <meta name="twitter:image" content="https://redbrushpainting.com/assets/red-brush-share-2026.png" />
       </Helmet>
       <LegalLayout
         title="Terms of Service"

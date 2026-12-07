@@ -158,9 +158,9 @@ export default function PrivacyPolicyPage() {
         <meta property="og:description" content="Red Brush Privacy Policy — how we collect, use, and protect your personal information." />
         <meta property="og:url" content="https://redbrushpainting.com/legal/privacy-policy" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://redbrushpainting.com/assets/Red%20Brush%20Original-1.png" />
+        <meta property="og:image" content="https://redbrushpainting.com/assets/red-brush-share-2026.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://redbrushpainting.com/assets/Red%20Brush%20Original-1.png" />
+        <meta name="twitter:image" content="https://redbrushpainting.com/assets/red-brush-share-2026.png" />
       </Helmet>
       <LegalLayout
         title="Privacy Policy"

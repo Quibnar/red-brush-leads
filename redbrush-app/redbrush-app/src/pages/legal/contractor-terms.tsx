@@ -155,9 +155,9 @@ export default function ContractorTermsPage() {
         <meta property="og:description" content="Red Brush Contractor Terms — the agreement governing painting contractors who participate in our lead program." />
         <meta property="og:url" content="https://redbrushpainting.com/legal/contractor-terms" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://redbrushpainting.com/assets/Red%20Brush%20Original-1.png" />
+        <meta property="og:image" content="https://redbrushpainting.com/assets/red-brush-share-2026.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://redbrushpainting.com/assets/Red%20Brush%20Original-1.png" />
+        <meta name="twitter:image" content="https://redbrushpainting.com/assets/red-brush-share-2026.png" />
       </Helmet>
       <LegalLayout
         title="Contractor Terms"

@@ -24,7 +24,7 @@ import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 
 const SITE = process.env.PUBLIC_URL || 'https://redbrushpainting.com';
 const PUBLISHER = 'Red Brush Painting';
-const LOGO = `${SITE}/assets/red-brush-logo.png`;
+const LOGO = `${SITE}/assets/red-brush-logo-2026.png`;
 const CACHE = 'public, max-age=300, s-maxage=600, stale-while-revalidate=86400';
 const NOCACHE = 'private, no-store';
 const MAX_CARDS = 6;

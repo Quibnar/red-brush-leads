@@ -150,9 +150,9 @@ export default function LeadQualityStandardsPage() {
         <meta property="og:description" content="Red Brush Lead Quality Standards — how we score, filter, and guarantee the quality of every lead delivered to painting contractors." />
         <meta property="og:url" content="https://redbrushpainting.com/legal/lead-quality-standards" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://redbrushpainting.com/assets/Red%20Brush%20Original-1.png" />
+        <meta property="og:image" content="https://redbrushpainting.com/assets/red-brush-share-2026.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://redbrushpainting.com/assets/Red%20Brush%20Original-1.png" />
+        <meta name="twitter:image" content="https://redbrushpainting.com/assets/red-brush-share-2026.png" />
       </Helmet>
       <LegalLayout
         title="Lead Quality Standards"

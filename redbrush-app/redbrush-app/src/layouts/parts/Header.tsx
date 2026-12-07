@@ -60,7 +60,7 @@ export default function Header() {
             }}
           >
             <img
-              src="/assets/red-brush-logo.png"
+              src="/assets/red-brush-logo-2026.png"
               alt="Red Brush"
               className="header-logo"
               style={{ height: 56, width: 'auto', objectFit: 'contain', flexShrink: 0 }}

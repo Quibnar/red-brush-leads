@@ -87,7 +87,7 @@ export default function CityPage({ slug }: { slug: string }) {
         <meta property="og:description" content={c.seo.ogDescription} />
         <meta property="og:url" content={url} />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content={`${SITE}/assets/Red%20Brush%20Original-1.png`} />
+        <meta property="og:image" content={`${SITE}/assets/red-brush-share-2026.png`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={c.seo.title} />
         <meta name="twitter:description" content={c.seo.twitterDescription} />

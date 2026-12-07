@@ -62,11 +62,11 @@ export default function HomePage() {
         <meta property="og:description" content="Free quotes from 3–4 vetted local painting contractors across Greater Sacramento — Folsom, Roseville, Elk Grove & nearby. No spam, no obligation." />
         <meta property="og:url" content="https://redbrushpainting.com/" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://redbrushpainting.com/assets/Red%20Brush%20Original-1.png" />
+        <meta property="og:image" content="https://redbrushpainting.com/assets/red-brush-share-2026.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="House Painting Quotes in Greater Sacramento | Red Brush" />
         <meta name="twitter:description" content="Free quotes from 3–4 vetted local painting contractors across Greater Sacramento. No spam, no obligation." />
-        <meta name="twitter:image" content="https://redbrushpainting.com/assets/Red%20Brush%20Original-1.png" />
+        <meta name="twitter:image" content="https://redbrushpainting.com/assets/red-brush-share-2026.png" />
         <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org',
           '@graph': [

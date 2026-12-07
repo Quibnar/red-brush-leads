@@ -25,7 +25,7 @@ export default function AboutPage() {
         <meta property="og:description" content="Why we built a painting-only platform that protects homeowners' time and information." />
         <meta property="og:url" content="https://redbrushpainting.com/about" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://redbrushpainting.com/assets/Red%20Brush%20Original-1.png" />
+        <meta property="og:image" content="https://redbrushpainting.com/assets/red-brush-share-2026.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="About Us — Red Brush | Built Around Your Project" />
         <meta name="twitter:description" content="Why we built a painting-only platform that protects homeowners' time and information." />
