@@ -11,6 +11,7 @@ import {
   leadCreatedAt,
   type LeadDoc,
   type LeadStatus,
+  areaText,
 } from '../labels';
 import { PROJECT_TYPES } from '@/shared/lead-schema';
 import { Button } from '@/components/ui/button';
@@ -28,6 +29,18 @@ function StatusPill({ status }: { status: LeadStatus }) {
   return (
     <span className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-medium ${cls}`}>
       {STATUS_LABELS[status] ?? status}
+    </span>
+  );
+}
+
+function OutOfAreaPill({ lead }: { lead: LeadDoc }) {
+  if (lead.area?.status !== 'out') return null;
+  return (
+    <span
+      title={`Outside the ${lead.area.radiusMi ?? 30}-mile service area`}
+      className="ml-2 inline-flex rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800"
+    >
+      Out of area · {areaText(lead.area)}
     </span>
   );
 }
@@ -65,6 +78,8 @@ function exportCsv(leads: LeadDoc[]) {
     'Phone',
     'Email',
     'ZIP',
+    'Area',
+    'Area detail',
     'Project',
     'Timeline',
     'Budget',
@@ -78,6 +93,8 @@ function exportCsv(leads: LeadDoc[]) {
     l.phone,
     l.email,
     l.zipCode,
+    l.area?.status ?? '',
+    areaText(l.area),
     l.projectType,
     l.timeline ?? '',
     l.budget ?? '',
@@ -98,6 +115,7 @@ export function LeadsPage() {
   const navigate = useNavigate();
   const [statusFilter, setStatusFilter] = useState<'all' | LeadStatus>('all');
   const [typeFilter, setTypeFilter] = useState<'all' | string>('all');
+  const [areaFilter, setAreaFilter] = useState<'all' | 'in' | 'out'>('all');
   const [search, setSearch] = useState('');
 
   const metrics = useMemo(() => {
@@ -120,13 +138,15 @@ export function LeadsPage() {
     return leads.filter((l) => {
       if (statusFilter !== 'all' && l.status !== statusFilter) return false;
       if (typeFilter !== 'all' && l.projectType !== typeFilter) return false;
+      if (areaFilter === 'out' && l.area?.status !== 'out') return false;
+      if (areaFilter === 'in' && l.area?.status === 'out') return false;
       if (term) {
         const hay = `${l.firstName} ${l.lastName} ${l.email} ${l.phone} ${l.zipCode}`.toLowerCase();
         if (!hay.includes(term)) return false;
       }
       return true;
     });
-  }, [leads, statusFilter, typeFilter, search]);
+  }, [leads, statusFilter, typeFilter, areaFilter, search]);
 
   if (loading) {
     return (
@@ -189,6 +209,16 @@ export function LeadsPage() {
             ))}
           </SelectContent>
         </Select>
+        <Select value={areaFilter} onValueChange={(v) => setAreaFilter(v as 'all' | 'in' | 'out')}>
+          <SelectTrigger className="w-full sm:w-40">
+            <SelectValue placeholder="Area" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All areas</SelectItem>
+            <SelectItem value="in">In service area</SelectItem>
+            <SelectItem value="out">Out of area</SelectItem>
+          </SelectContent>
+        </Select>
         <Button
           variant="outline"
           onClick={() => exportCsv(filtered)}
@@ -228,6 +258,7 @@ export function LeadsPage() {
                   <td className="px-4 py-3">
                     <div className="font-medium text-foreground">
                       {l.firstName} {l.lastName}
+                      <OutOfAreaPill lead={l} />
                     </div>
                     <div className="text-xs text-muted-foreground sm:hidden">
                       {projectLabel(l.projectType)}

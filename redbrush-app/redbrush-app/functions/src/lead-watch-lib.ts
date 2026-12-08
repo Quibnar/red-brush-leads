@@ -16,6 +16,7 @@ export interface WatchedLead {
   status?: string;
   createdAtISO?: string;
   flags?: { test?: boolean; imported?: boolean };
+  area?: { status?: string } | null;
   staleAlertAtISO?: string | null;
   staleReminderAtISO?: string | null;
 }
@@ -35,6 +36,7 @@ export function dueAlerts(
   for (const l of leads) {
     if ((l.status || 'new') !== 'new') continue;
     if (l.flags?.test) continue;
+    if (l.area?.status === 'out') continue; // out of service area: tagged, not chased
     const created = Date.parse(l.createdAtISO || '');
     if (!Number.isFinite(created) || created < since) continue;
     const waited = nowMs - created;

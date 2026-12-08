@@ -25,6 +25,14 @@ describe('dueAlerts', () => {
       { id: 'u', status: 'new' },
     ], now)).toEqual([]);
   });
+  it('skips out-of-area leads but still alerts in-area and unknown ones', () => {
+    const old = new Date(now - 5 * H).toISOString();
+    expect(dueAlerts([
+      { id: 'o', status: 'new', createdAtISO: old, area: { status: 'out' } },
+      { id: 'i', status: 'new', createdAtISO: old, area: { status: 'in' } },
+      { id: 'k', status: 'new', createdAtISO: old, area: { status: 'unknown' } },
+    ], now).map((x) => x.lead.id).sort()).toEqual(['i', 'k']);
+  });
   it('lists the longest-waiting lead first', () => {
     const leads = [
       { id: 'x', status: 'new', createdAtISO: new Date(now - 3 * H).toISOString() },

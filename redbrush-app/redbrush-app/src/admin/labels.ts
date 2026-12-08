@@ -73,11 +73,30 @@ export interface LeadNote {
 }
 
 /** A lead document as stored by the Cloud Function + edited by the dashboard. */
+export interface LeadArea {
+  status: 'in' | 'out' | 'unknown';
+  zip: string | null;
+  place: string | null;
+  miles: number | null;
+  reason?: string;
+  radiusMi?: number;
+}
+
+/** "Stockton, 38 mi" / "ZIP 10001, over 150 mi" / "" when untagged. */
+export function areaText(a?: LeadArea | null): string {
+  if (!a) return '';
+  if (a.place && a.miles != null) return `${a.place}, ${Math.round(a.miles)} mi`;
+  if (a.zip && a.reason === 'outside-table') return `ZIP ${a.zip}, over 150 mi`;
+  return a.zip ? `ZIP ${a.zip}` : '';
+}
+
 export interface LeadDoc extends LeadInput {
   id: string;
   status: LeadStatus;
   notes?: LeadNote[];
   flags?: Record<string, boolean>;
+  /** Service-area tag written by the lead pipeline (functions/src/service-area.ts). */
+  area?: LeadArea;
   createdAtISO?: string;
   createdAt?: Timestamp;
   updatedAtISO?: string;

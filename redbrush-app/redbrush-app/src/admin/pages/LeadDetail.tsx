@@ -13,8 +13,7 @@ import {
   timelineLabel,
   budgetLabel,
   leadCreatedAt,
-  type LeadStatus,
-} from '../labels';
+  type LeadStatus, areaText } from '../labels';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import {
@@ -138,6 +137,17 @@ export function LeadDetailPage() {
               <Field label="Timeline">{timelineLabel(lead.timeline)}</Field>
               <Field label="Budget">{budgetLabel(lead.budget)}</Field>
               <Field label="ZIP code">{lead.zipCode}</Field>
+              <Field label="Service area">
+                {lead.area?.status === 'out' ? (
+                  <span className="font-medium text-amber-700">Out of area · {areaText(lead.area)}</span>
+                ) : lead.area?.status === 'in' ? (
+                  <span>In area · {areaText(lead.area)}</span>
+                ) : lead.area ? (
+                  'Unknown (no recognised ZIP)'
+                ) : (
+                  'Not tagged yet'
+                )}
+              </Field>
             </dl>
             {lead.description && (
               <div className="mt-4">

@@ -4,6 +4,7 @@ import { getFirestore, FieldValue, type DocumentReference } from 'firebase-admin
 import type { LeadInput } from './lead-schema';
 import { CONSUMER_SMS_ENABLED } from './phone';
 import { notifyTelegramTeam } from './telegram';
+import { classifyZip, outOfAreaPrefix, type AreaOverrides, type AreaTag } from './service-area';
 import {
   buildLeadEmail,
   buildConfirmationEmail,
@@ -101,6 +102,21 @@ export async function loadSettings(): Promise<NotifySettings> {
   }
 }
 
+// ── Service area (see service-area.ts) ─────────────────────────────────────
+/** Admin-editable ZIP overrides at settings/serviceArea { alwaysIn, alwaysOut }. */
+export async function loadAreaOverrides(): Promise<AreaOverrides> {
+  try {
+    const d = ((await db().doc('settings/serviceArea').get()).data() || {}) as AreaOverrides;
+    return {
+      alwaysIn: Array.isArray(d.alwaysIn) ? d.alwaysIn.map(String) : [],
+      alwaysOut: Array.isArray(d.alwaysOut) ? d.alwaysOut.map(String) : [],
+    };
+  } catch (err) {
+    console.error('serviceArea.load.error', err);
+    return {};
+  }
+}
+
 // ── Rapid-response v1: lead → painter matching ──────────────────────────────
 // Maps a lead's project type to the canonical service slug when the lead didn't
 // come from a matrix page carrying an explicit service. Keep in sync with the
@@ -164,10 +180,23 @@ export async function dispatchLead(
   const serviceSlug = src.serviceSlug || PROJECT_TYPE_TO_SERVICE[lead.projectType] || '';
   const citySlug = src.citySlug;
   const areaLabel = prettyArea(citySlug, lead.zipCode);
+
+  // 5b. Service area: tag in/out by ZIP distance. Out-of-area leads are still
+  //     saved and alerted (with a warning prefix) but not matched to a painter.
+  let area: AreaTag | null = null;
+  try {
+    area = classifyZip(lead.zipCode, await loadAreaOverrides());
+    await ref.update({ area: { ...area, taggedAtISO: new Date().toISOString() } });
+  } catch (err) {
+    console.error('lead.area.error', { leadId: ref.id, error: err });
+  }
+  const outOfArea = area?.status === 'out';
+  const warn = outOfAreaPrefix(area);
+
   let matched: MatchedPainter | null = null;
   try {
-    matched = await matchPainter(serviceSlug, citySlug);
-    await ref.update(matched
+    matched = outOfArea ? null : await matchPainter(serviceSlug, citySlug);
+    await ref.update(outOfArea ? { stage: 'out-of-area' } : matched
       ? {
           stage: 'matched',
           matchedPainterId: matched.id,
@@ -192,6 +221,12 @@ export async function dispatchLead(
     // Email extension reads `mail`). One message instead of one per address
     // keeps us well inside the sending provider's daily quota.
     const teamMail = buildLeadEmail(record);
+    if (warn) {
+      teamMail.subject = warn + teamMail.subject;
+      const note = `<p style="margin:0 0 16px;padding:10px 14px;background:#fff4e5;border:1px solid #f5c27a;border-radius:6px;font-family:sans-serif;font-size:14px;color:#7a4a00;"><b>${escapeAttr(warn.replace(/ — $/, ''))}</b> — outside the ${area!.radiusMi}-mile service area. Not sent to a painter.</p>`;
+      teamMail.html = note + teamMail.html;
+      teamMail.text = warn.replace(/ — $/, '') + ' (outside service area; not sent to a painter)\n\n' + teamMail.text;
+    }
     if (settings.emailTo.length) {
       batch.set(db().collection('mail').doc(), {
         to: settings.emailTo,
@@ -235,6 +270,7 @@ export async function dispatchLead(
     // link; see telegram.ts). Sent before SMS; each attempt is in `messages`.
     try {
       const tg = buildLeadTelegram(record, PUBLIC_URL);
+      if (warn) tg.html = `<b>${escapeAttr(warn.replace(/ — $/, ''))}</b>\n` + tg.html;
       const results = await notifyTelegramTeam(tg.html, { text: 'Open lead in admin', url: tg.url });
       for (const r of results) {
         await db().collection('messages').doc().set({
@@ -254,7 +290,7 @@ export async function dispatchLead(
     // Team SMS alerts (Red Brush staff, from settings/notifications.smsTo)
     // with the full request. Sent via the Twilio REST API; each attempt is
     // recorded in `messages`.
-    const smsBody = buildLeadSms(record, PUBLIC_URL);
+    const smsBody = warn + buildLeadSms(record, PUBLIC_URL);
     for (const raw of settings.smsTo) {
       const to = toE164(raw);
       const result = await sendSms(to, smsBody);
@@ -289,4 +325,8 @@ export async function dispatchLead(
   } catch (err) {
     console.error('notify.enqueue.error', { leadId: ref.id, error: err });
   }
+}
+
+function escapeAttr(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
