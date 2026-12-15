@@ -14,9 +14,8 @@ try { $token = ([Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr)).Trim(
 finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr) }
 if (-not $token) { throw 'No token entered.' }
 
-# 1. Check the token can see the dataset.
-$ds = Invoke-RestMethod "$graph/${datasetId}?fields=name" -Headers @{ Authorization = "Bearer $token" }
-Write-Host "Token works for dataset: $($ds.name)"
+# The token Events Manager generates can send events to the dataset but cannot read
+# the dataset itself, so there is no pre-check here. The Test events step verifies it.
 
 $tmp = Join-Path $env:TEMP ('capi-' + [guid]::NewGuid().ToString('N') + '.txt')
 try {
@@ -25,7 +24,7 @@ try {
     node scripts/backfill-meta-crm.mjs --apply --token-file $tmp
     if ($LASTEXITCODE -ne 0) { throw 'backfill failed (see above).' }
   } else {
-    # 2. Store it as a Firebase secret (via a temp file, deleted afterwards).
+    # Store it as a Firebase secret (via a temp file, deleted afterwards).
     firebase functions:secrets:set META_CAPI_TOKEN --data-file $tmp
     if ($LASTEXITCODE -ne 0) { throw 'firebase secrets:set failed (check: firebase login:list).' }
     Write-Host 'Saved as META_CAPI_TOKEN.'
