@@ -11,16 +11,20 @@
 
 export const LEAD_EVENT_SOURCE = 'Red Brush CRM';
 
-/** Admin-console status → Meta stage event name. `lost` is not sent. */
+/**
+ * Admin-console status → Meta stage event name. `lost` is not sent.
+ * contacted = called or texted; reached = got through to the homeowner.
+ */
 export const STATUS_EVENTS: Record<string, string> = {
   new: 'Lead',
   contacted: 'Contacted',
+  reached: 'Reached',
   quoted: 'Quoted',
   won: 'Won',
 };
 
 /** Funnel order, so jumping new → quoted also records the skipped stages. */
-export const STAGE_ORDER = ['Lead', 'Contacted', 'Quoted', 'Won'] as const;
+export const STAGE_ORDER = ['Lead', 'Contacted', 'Reached', 'Quoted', 'Won'] as const;
 
 /** Meta rejects events older than 7 days. */
 export const MAX_EVENT_AGE_S = 7 * 24 * 3600;

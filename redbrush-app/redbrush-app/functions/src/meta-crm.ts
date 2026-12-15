@@ -8,7 +8,8 @@ import { metaLeadId, stagesToSend, eventTimeFor, buildEventsBody, type LeadDoc }
  * Meta Conversions API for CRM — send each Meta lead's progress back to Meta.
  *
  * When a Meta lead is created (→ "Lead") or its status moves forward in the
- * admin console (contacted → "Contacted", quoted → "Quoted", won → "Won"),
+ * admin console (contacted → "Contacted", reached → "Reached",
+ * quoted → "Quoted", won → "Won"),
  * this posts a Conversion Leads event to the Red Brush CRM dataset. Meta uses
  * it to learn which ads bring leads that actually book.
  *

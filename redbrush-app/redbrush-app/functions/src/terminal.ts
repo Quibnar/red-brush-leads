@@ -44,7 +44,7 @@ type Exec = (input: Record<string, unknown>) => Promise<ToolResult>;
 const TOOLS = [
   { name: 'get_seo_snapshot', description: 'Latest SEO snapshot: Search Console per-page & per-query performance (30d) and index status of priority pages.', input_schema: { type: 'object', properties: {} } },
   { name: 'get_ads_snapshot', description: 'Latest Google Ads snapshot: campaign performance (cost/clicks/impressions/conversions, 30d) and the Search Terms report.', input_schema: { type: 'object', properties: {} } },
-  { name: 'query_leads', description: 'Summarize recent leads: counts by status and project type, plus a recent sample. Optionally filter by status.', input_schema: { type: 'object', properties: { status: { type: 'string', description: 'new|contacted|quoted|won|lost (optional)' }, limit: { type: 'number' } } } },
+  { name: 'query_leads', description: 'Summarize recent leads: counts by status and project type, plus a recent sample. Optionally filter by status.', input_schema: { type: 'object', properties: { status: { type: 'string', description: 'new|contacted|reached|quoted|won|lost (optional)' }, limit: { type: 'number' } } } },
   { name: 'get_sessions', description: 'Recent visitor sessions ("stories"): source, landing page, page count, whether it became a lead. Newest first.', input_schema: { type: 'object', properties: { limit: { type: 'number' } } } },
   { name: 'list_reviews', description: 'Recent homeowner/painter reviews (rating, text, who).', input_schema: { type: 'object', properties: { limit: { type: 'number' } } } },
   { name: 'list_articles', description: 'News articles with title, slug, and publish status.', input_schema: { type: 'object', properties: {} } },

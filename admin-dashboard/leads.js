@@ -23,8 +23,8 @@ const BUDGET_LABELS = {
   'under-1k': 'Under $1,000', '1k-3k': '$1,000 – $3,000', '3k-5k': '$3,000 – $5,000',
   '5k-10k': '$5,000 – $10,000', 'over-10k': 'Over $10,000', 'not-sure': 'Not sure yet',
 };
-const LEAD_STATUSES = ['new', 'contacted', 'quoted', 'won', 'lost'];
-const STATUS_LABELS = { new: 'New', contacted: 'Contacted', quoted: 'Quoted', won: 'Won', lost: 'Lost' };
+const LEAD_STATUSES = ['new', 'contacted', 'reached', 'quoted', 'won', 'lost'];
+const STATUS_LABELS = { new: 'New', contacted: 'Contacted', reached: 'Reached', quoted: 'Quoted', won: 'Won', lost: 'Lost' };
 
 const projectLabel = (v) => PROJECT_TYPE_LABELS[v] || v || '—';
 const timelineLabel = (v) => (v ? (TIMELINE_LABELS[v] || v) : '—');
@@ -129,7 +129,7 @@ function renderMetrics() {
   for (const l of ALL) {
     const c = leadCreatedAt(l);
     if (c && c.getTime() >= weekAgo) thisWeek++;
-    if (l.status === 'new' || l.status === 'contacted' || l.status === 'quoted') open++;
+    if (l.status === 'new' || l.status === 'contacted' || l.status === 'reached' || l.status === 'quoted') open++;
     if (l.status === 'won') won++;
   }
   const tiles = [

@@ -27,9 +27,9 @@ const PROJECT_TYPE_LABELS = {
   interior: 'Interior', exterior: 'Exterior', 'interior-exterior': 'Interior + Exterior',
   cabinets: 'Cabinets', 'deck-fence': 'Deck / Fence', commercial: 'Commercial', other: 'Other',
 };
-const LEAD_STATUSES = ['new', 'contacted', 'quoted', 'won', 'lost'];
-const STATUS_LABELS = { new: 'New', contacted: 'Contacted', quoted: 'Quoted', won: 'Won', lost: 'Lost' };
-const STATUS_COLORS = { new: '#2f6fd6', contacted: '#c07a00', quoted: '#7a3fce', won: '#2f7a3d', lost: '#8a8078' };
+const LEAD_STATUSES = ['new', 'contacted', 'reached', 'quoted', 'won', 'lost'];
+const STATUS_LABELS = { new: 'New', contacted: 'Contacted', reached: 'Reached', quoted: 'Quoted', won: 'Won', lost: 'Lost' };
+const STATUS_COLORS = { new: '#2f6fd6', contacted: '#c07a00', reached: '#0e8a9a', quoted: '#7a3fce', won: '#2f7a3d', lost: '#8a8078' };
 
 const RECENT_LIMIT = 250;   // live feed only — never a source of totals
 const HISTORY_CAP = 10000;  // safety valve on the one-shot history read
@@ -142,7 +142,7 @@ function fmtMinutes(m) {
 function renderLeadMetrics(leads) {
   let open = 0, won = 0, lost = 0;
   leads.forEach((l) => {
-    if (l.status === 'new' || l.status === 'contacted' || l.status === 'quoted') open++;
+    if (l.status === 'new' || l.status === 'contacted' || l.status === 'reached' || l.status === 'quoted') open++;
     if (l.status === 'won') won++;
     if (l.status === 'lost') lost++;
   });

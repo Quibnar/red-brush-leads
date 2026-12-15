@@ -127,7 +127,7 @@ export function LeadsPage() {
     for (const l of leads) {
       const c = leadCreatedAt(l);
       if (c && c.getTime() >= weekAgo) thisWeek++;
-      if (l.status === 'new' || l.status === 'contacted' || l.status === 'quoted') open++;
+      if (l.status === 'new' || l.status === 'contacted' || l.status === 'reached' || l.status === 'quoted') open++;
       if (l.status === 'won') won++;
     }
     return { total: leads.length, thisWeek, open, won };

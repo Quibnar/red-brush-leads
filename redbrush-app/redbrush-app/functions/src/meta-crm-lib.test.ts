@@ -16,10 +16,13 @@ describe('metaLeadId', () => {
 describe('stagesToSend', () => {
   it('new lead → Lead', () => expect(stagesToSend(undefined, meta())).toEqual(['Lead']));
   it('new → contacted → Contacted', () => expect(stagesToSend(meta(), meta({ status: 'contacted' }))).toEqual(['Contacted']));
-  it('skipped stages are filled in', () => expect(stagesToSend(meta(), meta({ status: 'won' }))).toEqual(['Contacted', 'Quoted', 'Won']));
+  it('skipped stages are filled in', () => expect(stagesToSend(meta(), meta({ status: 'won' }))).toEqual(['Contacted', 'Reached', 'Quoted', 'Won']));
+  it('contacted → reached → Reached', () => expect(stagesToSend(meta({ status: 'contacted' }), meta({ status: 'reached' }))).toEqual(['Reached']));
+  it('new → quoted fills Contacted and Reached', () => expect(stagesToSend(meta(), meta({ status: 'quoted' }))).toEqual(['Contacted', 'Reached', 'Quoted']));
   it('no status change → nothing', () => expect(stagesToSend(meta({ status: 'quoted' }), meta({ status: 'quoted' }))).toEqual([]));
   it('moving backwards or to lost sends nothing', () => {
     expect(stagesToSend(meta({ status: 'quoted' }), meta({ status: 'contacted' }))).toEqual([]);
+    expect(stagesToSend(meta({ status: 'reached' }), meta({ status: 'contacted' }))).toEqual([]);
     expect(stagesToSend(meta({ status: 'contacted' }), meta({ status: 'lost' }))).toEqual([]);
   });
   it('a lead created as lost still records Lead', () => expect(stagesToSend(undefined, meta({ status: 'lost' }))).toEqual(['Lead']));

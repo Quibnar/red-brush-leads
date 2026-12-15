@@ -45,13 +45,17 @@ export function budgetLabel(v?: string): string {
   return (BUDGET_LABELS as Record<string, string>)[v] ?? v;
 }
 
-/** The sales pipeline. `new` is written by the Cloud Function on intake. */
-export const LEAD_STATUSES = ['new', 'contacted', 'quoted', 'won', 'lost'] as const;
+/**
+ * The sales pipeline. `new` is written by the Cloud Function on intake.
+ * contacted = we called or texted; reached = we actually got through.
+ */
+export const LEAD_STATUSES = ['new', 'contacted', 'reached', 'quoted', 'won', 'lost'] as const;
 export type LeadStatus = (typeof LEAD_STATUSES)[number];
 
 export const STATUS_LABELS: Record<LeadStatus, string> = {
   new: 'New',
   contacted: 'Contacted',
+  reached: 'Reached',
   quoted: 'Quoted',
   won: 'Won',
   lost: 'Lost',
@@ -61,6 +65,7 @@ export const STATUS_LABELS: Record<LeadStatus, string> = {
 export const STATUS_CLASSES: Record<LeadStatus, string> = {
   new: 'bg-blue-100 text-blue-800 border-blue-200',
   contacted: 'bg-amber-100 text-amber-800 border-amber-200',
+  reached: 'bg-cyan-100 text-cyan-800 border-cyan-200',
   quoted: 'bg-violet-100 text-violet-800 border-violet-200',
   won: 'bg-green-100 text-green-800 border-green-200',
   lost: 'bg-gray-100 text-gray-600 border-gray-200',

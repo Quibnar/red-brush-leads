@@ -3,7 +3,7 @@
  * they're unit-tested directly (lead-watch-lib.test.ts).
  *
  * A lead "waits" while its status is still 'new' (nobody has marked it
- * contacted/quoted/won/lost in the admin dashboard). After FIRST_ALERT_MS the
+ * contacted/reached/quoted/won/lost in the admin dashboard). After FIRST_ALERT_MS the
  * team gets one alert; if it's still 'new' after REMINDER_MS, one reminder.
  * Alerts only go out during business hours, so an 11 pm lead alerts at 8 am.
  */
