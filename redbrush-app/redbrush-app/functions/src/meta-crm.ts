@@ -13,8 +13,8 @@ import { metaLeadId, stagesToSend, eventTimeFor, buildEventsBody, markerId, type
  * this posts a Conversion Leads event to the Red Brush CRM dataset. Meta uses
  * it to learn which ads bring leads that actually book.
  *
- * Off until configured. Firestore `settings/metaCrm`:
- *   { enabled: true, datasetId: "<CRM dataset id>", testEventCode?: "TEST…" }
+ * Off until configured (scripts/meta-crm-config.mjs). Firestore `settings/metaCrm`:
+ *   { enabled: true, datasetId: "<CRM dataset id>", testEventCode?: "TEST…", includeTestLeads?: true }
  * (testEventCode routes events to Events Manager → Test events only; remove it to go live.)
  *
  * Secret (set BEFORE deploying, or the deploy stops to ask):
@@ -36,7 +36,7 @@ const doFetch = (globalThis as unknown as {
   fetch: (input: string, init?: { method?: string; headers?: Record<string, string>; body?: string }) => Promise<FetchResp>;
 }).fetch;
 
-type CrmSettings = { enabled?: boolean; datasetId?: string; testEventCode?: string };
+type CrmSettings = { enabled?: boolean; datasetId?: string; testEventCode?: string; includeTestLeads?: boolean };
 
 export const metaCrmEvents = onDocumentWritten(
   { document: 'leads/{leadId}', secrets: [metaCapiToken], retry: false },
@@ -50,7 +50,8 @@ export const metaCrmEvents = onDocumentWritten(
 
     const cfg = ((await db().doc('settings/metaCrm').get()).data() || {}) as CrmSettings;
     const testMode = !!cfg.testEventCode;
-    if (after?.flags?.test && !testMode) return;
+    // includeTestLeads: for Events Manager's CRM check, which watches real events about its verification lead.
+    if (after?.flags?.test && !testMode && !cfg.includeTestLeads) return;
     const datasetId = String(cfg.datasetId || '').trim();
     if (!cfg.enabled || !/^\d+$/.test(datasetId)) {
       console.info('metaCrm.disabled', { leadgenId, stages });
