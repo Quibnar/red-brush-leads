@@ -36,9 +36,12 @@ export type LeadDoc = {
   meta?: { leadgenId?: string | null; metaCreatedTime?: string | null };
 };
 
-/** The Meta lead id if this is a real (non-test) Meta lead, else null. */
-export function metaLeadId(lead: LeadDoc | undefined): string | null {
-  if (!lead || lead.channel !== 'meta' || lead.flags?.test) return null;
+/**
+ * The Meta lead id if this is a Meta lead, else null. Leads from Meta's Lead Ads
+ * Testing Tool (flags.test) count only when allowTest is set (test mode).
+ */
+export function metaLeadId(lead: LeadDoc | undefined, allowTest = false): string | null {
+  if (!lead || lead.channel !== 'meta' || (lead.flags?.test && !allowTest)) return null;
   const id = String(lead.meta?.leadgenId ?? '').trim();
   return /^\d{10,20}$/.test(id) ? id : null;
 }
@@ -48,8 +51,8 @@ export function metaLeadId(lead: LeadDoc | undefined): string | null {
  * lead's current status that it had not reached before this write.
  * Already-sent events are filtered later by the dedupe markers.
  */
-export function stagesToSend(before: LeadDoc | undefined, after: LeadDoc | undefined): string[] {
-  if (!metaLeadId(after)) return [];
+export function stagesToSend(before: LeadDoc | undefined, after: LeadDoc | undefined, allowTest = false): string[] {
+  if (!metaLeadId(after, allowTest)) return [];
   const rank = (s?: string) => {
     const ev = s ? STATUS_EVENTS[s] : undefined;
     return ev ? STAGE_ORDER.indexOf(ev as (typeof STAGE_ORDER)[number]) : -1;
@@ -60,6 +63,11 @@ export function stagesToSend(before: LeadDoc | undefined, after: LeadDoc | undef
   const out: string[] = [];
   for (let i = Math.max(prev + 1, 0); i <= cur; i++) out.push(STAGE_ORDER[i]);
   return out;
+}
+
+/** Firestore id of the once-only marker. Test-mode sends are kept apart so they never block the live send. */
+export function markerId(leadId: string, stage: string, testMode: boolean): string {
+  return `${leadId}_${stage}${testMode ? '_test' : ''}`;
 }
 
 /** Unix seconds for the event, clamped into Meta's accepted window. */

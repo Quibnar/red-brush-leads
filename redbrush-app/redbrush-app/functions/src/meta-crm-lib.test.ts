@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { metaLeadId, stagesToSend, eventTimeFor, buildEventsBody, MAX_EVENT_AGE_S } from './meta-crm-lib';
+import { metaLeadId, stagesToSend, eventTimeFor, buildEventsBody, markerId, MAX_EVENT_AGE_S } from './meta-crm-lib';
 
 const meta = (o: Record<string, unknown> = {}) => ({ channel: 'meta', status: 'new', meta: { leadgenId: '1234567890123456789' }, ...o });
 
@@ -10,6 +10,19 @@ describe('metaLeadId', () => {
     expect(metaLeadId(meta({ flags: { test: true } }))).toBeNull();
     expect(metaLeadId(meta({ meta: { leadgenId: 'abc' } }))).toBeNull();
     expect(metaLeadId(undefined)).toBeNull();
+  });
+});
+
+describe('test leads and markers', () => {
+  it('test leads count only when allowed', () => {
+    const t = meta({ flags: { test: true } });
+    expect(stagesToSend(undefined, t)).toEqual([]);
+    expect(stagesToSend(undefined, t, true)).toEqual(['Lead']);
+    expect(metaLeadId(t, true)).toBe('1234567890123456789');
+  });
+  it('test-mode markers never collide with live ones', () => {
+    expect(markerId('123', 'Lead', false)).toBe('123_Lead');
+    expect(markerId('123', 'Lead', true)).toBe('123_Lead_test');
   });
 });
 

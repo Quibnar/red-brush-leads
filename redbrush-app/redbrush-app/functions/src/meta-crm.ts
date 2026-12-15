@@ -2,7 +2,7 @@ import { onDocumentWritten } from 'firebase-functions/v2/firestore';
 import { defineSecret } from 'firebase-functions/params';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 
-import { metaLeadId, stagesToSend, eventTimeFor, buildEventsBody, type LeadDoc } from './meta-crm-lib';
+import { metaLeadId, stagesToSend, eventTimeFor, buildEventsBody, markerId, type LeadDoc } from './meta-crm-lib';
 
 /**
  * Meta Conversions API for CRM — send each Meta lead's progress back to Meta.
@@ -22,7 +22,8 @@ import { metaLeadId, stagesToSend, eventTimeFor, buildEventsBody, type LeadDoc }
  *   (Events Manager → the CRM dataset → Settings → Conversions API → Generate access token)
  *
  * Every event is recorded in `metaCrmEvents/{leadgenId}_{stage}` (sent / error),
- * so each stage is sent once and failures are visible.
+ * so each stage is sent once and failures are visible. In test mode the marker
+ * ends in `_test`, and Lead Ads Testing Tool leads are included (never in live mode).
  * Sends no PII — only the lead id Meta generated.
  */
 
@@ -42,11 +43,14 @@ export const metaCrmEvents = onDocumentWritten(
   async (event) => {
     const before = event.data?.before?.data() as LeadDoc | undefined;
     const after = event.data?.after?.data() as LeadDoc | undefined;
-    const stages = stagesToSend(before, after);
+    // Test leads (Lead Ads Testing Tool) are considered here and dropped below unless in test mode.
+    const stages = stagesToSend(before, after, true);
     if (!stages.length) return;
-    const leadgenId = metaLeadId(after)!;
+    const leadgenId = metaLeadId(after, true)!;
 
     const cfg = ((await db().doc('settings/metaCrm').get()).data() || {}) as CrmSettings;
+    const testMode = !!cfg.testEventCode;
+    if (after?.flags?.test && !testMode) return;
     const datasetId = String(cfg.datasetId || '').trim();
     if (!cfg.enabled || !/^\d+$/.test(datasetId)) {
       console.info('metaCrm.disabled', { leadgenId, stages });
@@ -54,7 +58,7 @@ export const metaCrmEvents = onDocumentWritten(
     }
 
     // Skip stages already sent (Firestore triggers can fire more than once).
-    const refs = stages.map((s) => db().collection('metaCrmEvents').doc(`${leadgenId}_${s}`));
+    const refs = stages.map((s) => db().collection('metaCrmEvents').doc(markerId(leadgenId, s, testMode)));
     const snaps = await db().getAll(...refs);
     const nowS = Math.floor(Date.now() / 1000);
     const todo = stages

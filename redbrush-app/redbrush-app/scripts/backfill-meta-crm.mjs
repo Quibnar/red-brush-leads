@@ -42,7 +42,7 @@ for (const d of snap.docs) {
   const created = Math.floor(Date.parse(lead.meta?.metaCreatedTime || lead.createdAtISO || '') / 1000);
   if (!Number.isFinite(created) || nowS - created >= lib.MAX_EVENT_AGE_S) continue;
   for (const stage of lib.stagesToSend(undefined, lead)) {
-    const ref = db.collection('metaCrmEvents').doc(`${id}_${stage}`);
+    const ref = db.collection('metaCrmEvents').doc(lib.markerId(id, stage, !!cfg.testEventCode));
     const s = await ref.get();
     if (s.exists && s.get('status') === 'sent') continue;
     plan.push({ id, stage, ref, doc: d.id, eventTime: lib.eventTimeFor(stage, lead, nowS) });
