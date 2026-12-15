@@ -325,6 +325,9 @@ export const news = onRequest(newsApp);
 export const metaLeads = onRequest({ secrets: metaSecrets }, metaLeadsApp);
 // Backup sweep: every 15 min, recover any Meta lead the webhook missed (same path, deduped).
 export { metaLeadsSweep } from './meta-leads';
+
+// Meta Conversions API for CRM — lead stages back to Meta (off until settings/metaCrm is set). See meta-crm.ts.
+export { metaCrmEvents } from './meta-crm';
 // Uncontacted-lead alarm: every 30 min (business hours), digest of leads still 'new' after 2 h / 24 h.
 export { leadWatch } from './lead-watch';
 
