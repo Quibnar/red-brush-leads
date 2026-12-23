@@ -87,6 +87,33 @@ export interface LeadArea {
   radiusMi?: number;
 }
 
+export interface LeadQuality {
+  score: number;
+  tier: 'good' | 'review' | 'junk' | 'test';
+  disqualified: boolean;
+  reasons: string[];
+}
+
+/** Plain-words labels for lead-quality reason codes (keep in sync with functions/src/lead-quality.ts). */
+export const QUALITY_REASON_LABELS: Record<string, string> = {
+  'phone-invalid': 'Phone is not a real US number',
+  'phone-line-invalid': 'Carrier says the number does not exist',
+  'phone-voip': 'Internet (VoIP) phone number',
+  'out-of-area': 'Outside the service area',
+  'area-answer-no': 'Said the home is not near Sacramento',
+  'audience-network': 'Came from Audience Network',
+  duplicate: 'Same phone as an earlier lead',
+  'email-invalid': 'Email is malformed',
+  'email-disposable': 'Throwaway email address',
+  'name-junk': 'Name looks fake',
+  'no-zip': 'No ZIP code',
+};
+
+export function qualityText(q?: LeadQuality | null): string {
+  if (!q) return '';
+  return q.reasons.map((r) => QUALITY_REASON_LABELS[r] ?? r).join(' · ');
+}
+
 /** "Stockton, 38 mi" / "ZIP 10001, over 150 mi" / "" when untagged. */
 export function areaText(a?: LeadArea | null): string {
   if (!a) return '';
@@ -102,6 +129,10 @@ export interface LeadDoc extends LeadInput {
   flags?: Record<string, boolean>;
   /** Service-area tag written by the lead pipeline (functions/src/service-area.ts). */
   area?: LeadArea;
+  /** Pipeline stage, e.g. "matched", "out-of-area", "needs-review" (held as likely junk). */
+  stage?: string;
+  /** Lead-quality score (functions/src/lead-quality.ts), when scoring is on. */
+  quality?: LeadQuality;
   createdAtISO?: string;
   createdAt?: Timestamp;
   updatedAtISO?: string;

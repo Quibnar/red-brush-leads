@@ -4,6 +4,8 @@ import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 import express, { type Request, type Response } from 'express';
 
 import { dispatchLead, loadSettings, twilioAuthToken } from './lead-pipeline';
+import { assessNewLead, loadLeadQualitySettings } from './lead-quality-run';
+import { usPhoneDigits } from './lead-quality';
 import { telegramBotToken } from './telegram';
 import {
   verifyMetaSignature,
@@ -106,6 +108,15 @@ async function handleLeadgen(ch: LeadgenChange): Promise<boolean> {
 
   const { lead, isTest, answers } = mapMetaLead(g);
   const createdAtISO = new Date().toISOString();
+
+  // Lead quality (settings/leadQuality; off = unchanged behaviour). Scored
+  // BEFORE the doc is created so the Meta CRM trigger sees it on create.
+  const lqSettings = await loadLeadQualitySettings();
+  const quality = await assessNewLead({
+    leadId: leadRef.id, phone: lead.phone, email: lead.email, firstName: lead.firstName,
+    lastName: lead.lastName, zipCode: lead.zipCode, platform: g.platform ?? null, isTest, answers,
+  }, lqSettings);
+  const phoneDigits = usPhoneDigits(lead.phone);
   try {
     // create() fails if the doc exists — guards a concurrent duplicate delivery.
     await leadRef.create({
@@ -114,6 +125,8 @@ async function handleLeadgen(ch: LeadgenChange): Promise<boolean> {
       notes: [],
       flags: isTest ? { test: true } : {},
       channel: 'meta',
+      phoneE164: phoneDigits ? `+1${phoneDigits}` : null,
+      ...(quality ? { quality } : {}),
       meta: {
         leadgenId: g.id,
         formId: g.form_id ?? ch.formId ?? null,
@@ -138,9 +151,12 @@ async function handleLeadgen(ch: LeadgenChange): Promise<boolean> {
     return false;
   }
 
-  await dispatchLead(leadRef, lead, createdAtISO);
-  await evRef.set({ status: 'processed', leadId: leadRef.id, processedAt: FieldValue.serverTimestamp(), isTest }, { merge: true });
-  console.log('meta.lead.processed', { leadgenId: ch.leadgenId, leadId: leadRef.id, isTest });
+  await dispatchLead(leadRef, lead, createdAtISO, {
+    quality,
+    hold: lqSettings.holdJunk && quality?.tier === 'junk',
+  });
+  await evRef.set({ status: 'processed', leadId: leadRef.id, processedAt: FieldValue.serverTimestamp(), isTest, qualityTier: quality?.tier ?? null }, { merge: true });
+  console.log('meta.lead.processed', { leadgenId: ch.leadgenId, leadId: leadRef.id, isTest, quality: quality ? { score: quality.score, tier: quality.tier, reasons: quality.reasons } : null });
   return true;
 }
 

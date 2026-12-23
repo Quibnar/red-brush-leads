@@ -12,6 +12,7 @@ import {
   type LeadDoc,
   type LeadStatus,
   areaText,
+  qualityText,
 } from '../labels';
 import { PROJECT_TYPES } from '@/shared/lead-schema';
 import { Button } from '@/components/ui/button';
@@ -41,6 +42,24 @@ function OutOfAreaPill({ lead }: { lead: LeadDoc }) {
       className="ml-2 inline-flex rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800"
     >
       Out of area · {areaText(lead.area)}
+    </span>
+  );
+}
+
+function QualityPill({ lead }: { lead: LeadDoc }) {
+  const q = lead.quality;
+  if (!q || (q.tier !== 'junk' && q.tier !== 'review')) return null;
+  // Out-of-area alone already has its own pill.
+  if (q.reasons.length === 1 && q.reasons[0] === 'out-of-area') return null;
+  const junk = q.tier === 'junk';
+  return (
+    <span
+      title={`Quality score ${q.score}/100 — ${qualityText(q)}`}
+      className={`ml-2 inline-flex rounded-full border px-2 py-0.5 text-[11px] font-medium ${
+        junk ? 'border-red-300 bg-red-50 text-red-800' : 'border-yellow-300 bg-yellow-50 text-yellow-800'
+      }`}
+    >
+      {junk ? (lead.stage === 'needs-review' ? 'Held · likely junk' : 'Likely junk') : 'Needs review'}
     </span>
   );
 }
@@ -259,6 +278,7 @@ export function LeadsPage() {
                     <div className="font-medium text-foreground">
                       {l.firstName} {l.lastName}
                       <OutOfAreaPill lead={l} />
+                      <QualityPill lead={l} />
                     </div>
                     <div className="text-xs text-muted-foreground sm:hidden">
                       {projectLabel(l.projectType)}

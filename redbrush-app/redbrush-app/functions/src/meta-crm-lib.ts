@@ -26,6 +26,13 @@ export const STATUS_EVENTS: Record<string, string> = {
 /** Funnel order, so jumping new → quoted also records the skipped stages. */
 export const STAGE_ORDER = ['Lead', 'Contacted', 'Reached', 'Quoted', 'Won'] as const;
 
+/**
+ * Sent once when lead-quality.ts marks a lead junk (bad phone, out of area,
+ * said "No" to the area question, …). Outside the funnel order: a lead can be
+ * Disqualified and still move on if the team reaches them after all.
+ */
+export const DISQUALIFIED_EVENT = 'Disqualified';
+
 /** Meta rejects events older than 7 days. */
 export const MAX_EVENT_AGE_S = 7 * 24 * 3600;
 
@@ -34,6 +41,7 @@ export type LeadDoc = {
   status?: string;
   flags?: { test?: boolean };
   meta?: { leadgenId?: string | null; metaCreatedTime?: string | null };
+  quality?: { disqualified?: boolean } | null;
 };
 
 /**
@@ -48,7 +56,8 @@ export function metaLeadId(lead: LeadDoc | undefined, allowTest = false): string
 
 /**
  * Stage events implied by a write: every funnel stage up to and including the
- * lead's current status that it had not reached before this write.
+ * lead's current status that it had not reached before this write, plus
+ * "Disqualified" the first time the lead is marked junk.
  * Already-sent events are filtered later by the dedupe markers.
  */
 export function stagesToSend(before: LeadDoc | undefined, after: LeadDoc | undefined, allowTest = false): string[] {
@@ -62,6 +71,7 @@ export function stagesToSend(before: LeadDoc | undefined, after: LeadDoc | undef
   const cur = Math.max(rank(after!.status), 0);
   const out: string[] = [];
   for (let i = Math.max(prev + 1, 0); i <= cur; i++) out.push(STAGE_ORDER[i]);
+  if (after!.quality?.disqualified && !before?.quality?.disqualified) out.push(DISQUALIFIED_EVENT);
   return out;
 }
 

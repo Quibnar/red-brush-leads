@@ -75,3 +75,18 @@ describe('buildEventsBody', () => {
     expect(() => buildEventsBody([{ leadId: '12"3', eventName: 'Lead', eventTime: 1 }])).toThrow();
   });
 });
+
+describe('Disqualified (lead quality)', () => {
+  const dq = (o: Record<string, unknown> = {}) => meta({ quality: { disqualified: true }, ...o });
+  it('a junk lead sends Lead and Disqualified on create', () => expect(stagesToSend(undefined, dq())).toEqual(['Lead', 'Disqualified']));
+  it('Disqualified is sent once, not on later writes', () => {
+    expect(stagesToSend(dq(), dq())).toEqual([]);
+    expect(stagesToSend(dq(), dq({ status: 'contacted' }))).toEqual(['Contacted']);
+  });
+  it('marking an existing lead junk later sends just Disqualified', () => expect(stagesToSend(meta(), dq())).toEqual(['Disqualified']));
+  it('good or unscored leads never send it', () => {
+    expect(stagesToSend(undefined, meta({ quality: { disqualified: false } }))).toEqual(['Lead']);
+    expect(stagesToSend(undefined, meta({ quality: null }))).toEqual(['Lead']);
+  });
+  it('test leads stay out unless allowed', () => expect(stagesToSend(undefined, dq({ flags: { test: true } }))).toEqual([]));
+});

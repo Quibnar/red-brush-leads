@@ -9,7 +9,8 @@ import { metaLeadId, stagesToSend, eventTimeFor, buildEventsBody, markerId, type
  *
  * When a Meta lead is created (→ "Lead") or its status moves forward in the
  * admin console (contacted → "Contacted", reached → "Reached",
- * quoted → "Quoted", won → "Won"),
+ * quoted → "Quoted", won → "Won"), or is scored junk by lead-quality.ts
+ * (→ "Disqualified"),
  * this posts a Conversion Leads event to the Red Brush CRM dataset. Meta uses
  * it to learn which ads bring leads that actually book.
  *

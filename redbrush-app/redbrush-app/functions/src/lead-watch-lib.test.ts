@@ -33,6 +33,13 @@ describe('dueAlerts', () => {
       { id: 'k', status: 'new', createdAtISO: old, area: { status: 'unknown' } },
     ], now).map((x) => x.lead.id).sort()).toEqual(['i', 'k']);
   });
+  it('skips leads held for review as likely junk', () => {
+    const old = new Date(now - 5 * H).toISOString();
+    expect(dueAlerts([
+      { id: 'h', status: 'new', createdAtISO: old, stage: 'needs-review' },
+      { id: 'm', status: 'new', createdAtISO: old, stage: 'matched' },
+    ], now).map((x) => x.lead.id)).toEqual(['m']);
+  });
   it('lists the longest-waiting lead first', () => {
     const leads = [
       { id: 'x', status: 'new', createdAtISO: new Date(now - 3 * H).toISOString() },

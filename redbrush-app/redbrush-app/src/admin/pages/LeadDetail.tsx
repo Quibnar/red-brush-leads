@@ -13,7 +13,7 @@ import {
   timelineLabel,
   budgetLabel,
   leadCreatedAt,
-  type LeadStatus, areaText } from '../labels';
+  type LeadStatus, areaText, qualityText } from '../labels';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import {
@@ -148,6 +148,18 @@ export function LeadDetailPage() {
                   'Not tagged yet'
                 )}
               </Field>
+              {lead.quality && lead.quality.tier !== 'test' && (
+                <Field label="Lead quality">
+                  <span className={lead.quality.tier === 'junk' ? 'font-medium text-red-700' : lead.quality.tier === 'review' ? 'font-medium text-yellow-700' : ''}>
+                    {lead.quality.tier === 'junk' ? 'Likely junk' : lead.quality.tier === 'review' ? 'Needs review' : 'Good'}
+                    {' · '}{lead.quality.score}/100
+                    {lead.stage === 'needs-review' ? ' · held (not sent to a painter)' : ''}
+                  </span>
+                  {lead.quality.reasons.length > 0 && (
+                    <span className="mt-1 block text-xs text-muted-foreground">{qualityText(lead.quality)}</span>
+                  )}
+                </Field>
+              )}
             </dl>
             {lead.description && (
               <div className="mt-4">

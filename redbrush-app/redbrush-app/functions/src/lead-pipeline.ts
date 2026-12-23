@@ -5,6 +5,7 @@ import type { LeadInput } from './lead-schema';
 import { CONSUMER_SMS_ENABLED } from './phone';
 import { notifyTelegramTeam } from './telegram';
 import { classifyZip, outOfAreaPrefix, type AreaOverrides, type AreaTag } from './service-area';
+import { qualityPrefix, type QualityResult } from './lead-quality';
 import {
   buildLeadEmail,
   buildConfirmationEmail,
@@ -168,11 +169,23 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  * alert) and stamp firstResponseAt. Best-effort throughout: errors are logged,
  * never thrown — the lead document is already safe.
  */
+export interface DispatchOptions {
+  /** Lead-quality result (lead-quality.ts), if scored. Adds a warning to team alerts. */
+  quality?: QualityResult | null;
+  /**
+   * Hold a likely-junk lead: still saved and the team still alerted, but no
+   * painter match/alert and no homeowner confirmation; stage "needs-review".
+   */
+  hold?: boolean;
+}
+
 export async function dispatchLead(
   ref: DocumentReference,
   lead: LeadInput,
   createdAtISO: string,
+  opts: DispatchOptions = {},
 ): Promise<void> {
+  const held = opts.hold === true;
   const hasEmail = EMAIL_RE.test((lead.email || '').trim());
   // 5c. Rapid-response v1: match this lead to a vetted painter and stage it.
   //     Best-effort — a match failure must never fail the lead.
@@ -191,12 +204,12 @@ export async function dispatchLead(
     console.error('lead.area.error', { leadId: ref.id, error: err });
   }
   const outOfArea = area?.status === 'out';
-  const warn = outOfAreaPrefix(area);
+  const warn = outOfAreaPrefix(area) + qualityPrefix(opts.quality);
 
   let matched: MatchedPainter | null = null;
   try {
-    matched = outOfArea ? null : await matchPainter(serviceSlug, citySlug);
-    await ref.update(outOfArea ? { stage: 'out-of-area' } : matched
+    matched = outOfArea || held ? null : await matchPainter(serviceSlug, citySlug);
+    await ref.update(held ? { stage: 'needs-review' } : outOfArea ? { stage: 'out-of-area' } : matched
       ? {
           stage: 'matched',
           matchedPainterId: matched.id,
@@ -223,9 +236,13 @@ export async function dispatchLead(
     const teamMail = buildLeadEmail(record);
     if (warn) {
       teamMail.subject = warn + teamMail.subject;
-      const note = `<p style="margin:0 0 16px;padding:10px 14px;background:#fff4e5;border:1px solid #f5c27a;border-radius:6px;font-family:sans-serif;font-size:14px;color:#7a4a00;"><b>${escapeAttr(warn.replace(/ — $/, ''))}</b> — outside the ${area!.radiusMi}-mile service area. Not sent to a painter.</p>`;
+      const why = outOfArea
+        ? `outside the ${area!.radiusMi}-mile service area. Not sent to a painter.`
+        : held ? 'held for review. Not sent to a painter; no confirmation email sent to the homeowner.'
+        : 'please check before passing on.';
+      const note = `<p style="margin:0 0 16px;padding:10px 14px;background:#fff4e5;border:1px solid #f5c27a;border-radius:6px;font-family:sans-serif;font-size:14px;color:#7a4a00;"><b>${escapeAttr(warn.replace(/ — $/, ''))}</b> — ${escapeAttr(why)}</p>`;
       teamMail.html = note + teamMail.html;
-      teamMail.text = warn.replace(/ — $/, '') + ' (outside service area; not sent to a painter)\n\n' + teamMail.text;
+      teamMail.text = warn.replace(/ — $/, '') + ` (${why})\n\n` + teamMail.text;
     }
     if (settings.emailTo.length) {
       batch.set(db().collection('mail').doc(), {
@@ -238,7 +255,7 @@ export async function dispatchLead(
     }
 
     // Homeowner confirmation email.
-    if (settings.sendHomeownerConfirmation && hasEmail) {
+    if (settings.sendHomeownerConfirmation && hasEmail && !held) {
       const conf = buildConfirmationEmail(record);
       batch.set(db().collection('mail').doc(), {
         to: lead.email,
@@ -251,7 +268,7 @@ export async function dispatchLead(
     await batch.commit();
 
     // Homeowner confirmation text — ONLY with explicit opt-in (A2P 10DLC).
-    if (CONSUMER_SMS_ENABLED && lead.smsConsent === true) {
+    if (CONSUMER_SMS_ENABLED && lead.smsConsent === true && !held) {
       const to = toE164(lead.phone);
       const body = buildHomeownerSms(record);
       const result = await sendSms(to, body);
