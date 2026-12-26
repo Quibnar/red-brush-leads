@@ -24,10 +24,17 @@ describe('classifyZip — real leads we have seen', () => {
       expect(t.status).toBe('in');
       expect(t.miles!).toBeLessThanOrEqual(SERVICE_RADIUS_MI);
     });
+  it.each(['95603', '95602', '95667', '95682', '95632', '95616'])(
+    '%s (Auburn / Placerville / Shingle Springs / Galt / Davis) is in area with the Carmichael center', (z) => {
+      expect(classifyZip(z).status).toBe('in');
+    });
+  it.each(['95240', '95687'])('%s (Lodi / Vacaville) is out of area', (z) => {
+    expect(classifyZip(z).status).toBe('out');
+  });
   it('names the place and distance', () => {
     const t = classifyZip('95209');
     expect(t.place).toBe('Stockton');
-    expect(areaLabel(t)).toMatch(/^Stockton, 3\d mi$/);
+    expect(areaLabel(t)).toMatch(/^Stockton, \d+ mi$/);
     expect(outOfAreaPrefix(t)).toMatch(/^⚠ Out of area \(Stockton, \d+ mi\) — $/);
   });
 });

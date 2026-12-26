@@ -3,7 +3,10 @@
  * service-area.test.ts.
  *
  * A lead's ZIP is looked up in a table of ZIP centroids and tagged by straight-
- * line distance from downtown Sacramento:
+ * line distance from Carmichael (moved from downtown Sacramento on 2026-12-26 so
+ * the 30-mile circle covers Auburn and Placerville to the northeast while
+ * Stockton, Lodi and Tracy stay out). Keep this in step with the Meta ad set's
+ * location ("Carmichael, California + 30 mi"):
  *   in      — within SERVICE_RADIUS_MI (or on the alwaysIn override list)
  *   out     — beyond it (or on alwaysOut, or a valid ZIP outside our table)
  *   unknown — missing/invalid ZIP, or a Sacramento-region ZIP we can't place.
@@ -15,7 +18,7 @@
  */
 import { CA_ZIPS } from './service-area-data';
 
-export const SERVICE_CENTER = { lat: 38.5816, lng: -121.4944, label: 'downtown Sacramento' };
+export const SERVICE_CENTER = { lat: 38.6171, lng: -121.3283, label: 'Carmichael' };
 export const SERVICE_RADIUS_MI = 30;
 
 export type AreaStatus = 'in' | 'out' | 'unknown';
