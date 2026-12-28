@@ -13,6 +13,8 @@ import { dueAlerts, isBusinessHours, humanWait, type WatchedLead } from './lead-
  * contacted (or any other status) in the dashboard stops the alerts.
  *
  * Built after Nov 2026, when 12 Meta leads sat unseen for up to 8 days.
+ *
+ * Can be paused from Firestore: settings/leadWatch { enabled: false }.
  */
 
 const db = () => getFirestore();
@@ -22,7 +24,15 @@ export async function runLeadWatch(nowMs = Date.now()): Promise<{ alerted: numbe
   // Watch only leads created after the alarm first ran, so a first deploy
   // doesn't page the team about every old lead still marked 'new'.
   const stateRef = db().doc('settings/leadWatch');
-  const state = (await stateRef.get()).data() as { startAtISO?: string } | undefined;
+  const state = (await stateRef.get()).data() as { startAtISO?: string; enabled?: boolean } | undefined;
+  // Off switch (Dec 2026): set settings/leadWatch.enabled = false in Firestore
+  // to stop these alerts without a deploy; delete it or set true to resume.
+  // While paused, startAtISO keeps moving forward, so resuming never pages the
+  // team about leads that arrived during the pause.
+  if (state?.enabled === false) {
+    await stateRef.set({ startAtISO: new Date(nowMs).toISOString() }, { merge: true });
+    return { alerted: 0 };
+  }
   if (!state?.startAtISO) {
     await stateRef.set({ startAtISO: new Date(nowMs).toISOString() }, { merge: true });
     return { alerted: 0 };

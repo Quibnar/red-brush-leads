@@ -16,6 +16,11 @@ file; commit; tag `vX.Y.Z`; push with `--tags`; then deploy that tag.
 
 ## [Unreleased]
 
+### Changed
+- `leadWatch` (the "lead not contacted yet" email and Telegram alert) can be
+  switched off without a deploy: set `settings/leadWatch.enabled` to `false`
+  in Firestore. Resuming doesn't alert about leads that arrived while paused.
+
 ### Security
 - Rate limits no longer trust the client-supplied first `X-Forwarded-For`
   entry. The visitor IP comes from Firebase Hosting's `Fastly-Client-IP`,

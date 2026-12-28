@@ -91,7 +91,7 @@ export const firestore = {
   doc: (p: string) => { const { col, id } = split(p); return new DocRef(col, id); },
   batch: () => {
     const ops: Array<() => Promise<void>> = [];
-    return { set: (r: DocRef, v: Data) => { ops.push(() => r.set(v)); }, commit: async () => { for (const o of ops) await o(); } };
+    return { set: (r: DocRef, v: Data) => { ops.push(() => r.set(v)); }, update: (r: DocRef, v: Data) => { ops.push(() => r.update(v)); }, commit: async () => { for (const o of ops) await o(); } };
   },
   runTransaction: async <T>(fn: (tx: { get: (r: DocRef) => Promise<unknown>; update: (r: DocRef, v: Data) => void }) => Promise<T>) => {
     const pending: Array<[DocRef, Data]> = [];
